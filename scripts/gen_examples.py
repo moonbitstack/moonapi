@@ -275,15 +275,12 @@ HEADER = f"""<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css">
 
-<script type="module" src="assets/scrollbar.js"></script><link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<script type="module" src="assets/scrollbar.js"></script><link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="index.html">
-    <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <circle cx="16" cy="16" r="14" fill="#FFF2E0" stroke="#898AC4" stroke-width="2"/>
-      <path d="M11 21c4 3 6 3 10 0M12.5 13.5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Zm7 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Z" stroke="#898AC4" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+    <svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M39.50 10.33L55.38 19.50L55.38 46.50L32.00 60.00L8.62 46.50L8.62 19.50L24.50 10.33" fill="none" stroke="#6E6FAE" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.14 42.5 16.61 25.5H22.19L26.66 42.5H23.36L22.44 38.76H16.36L15.44 42.5ZM17.12 35.8H21.68L19.62 27.52H19.18Z" fill="#4a4789"/><path d="M45.4 42.5V25.5H48.6V42.5Z" fill="#4a4789"/><path d="M32.00 27.70H35.40a4.4 4.4 0 0 1 0 8.8H32.00" fill="none" stroke="#4E8A6B" stroke-width="4.4" stroke-linejoin="round"/><path d="M32.00 3.6V45.50" stroke="#4E8A6B" stroke-width="4.4" stroke-linecap="round"/><path d="M26.00 40.90L32.00 47.70L38.00 40.90" fill="none" stroke="#4E8A6B" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span class="name">moon<b>api</b></span>
   </a>
   {NAV}
