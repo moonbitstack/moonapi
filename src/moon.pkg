@@ -31,3 +31,18 @@ import {
   "moonbitlang/core/json",
   "moonbitstack/moonhttp/sse",
 } for "wbtest"
+
+warnings = "-unused_package"
+
+options(
+  targets: {
+    "app_wbtest.mbt": [ "native", "wasm", "js" ],
+    "dispatch_wbtest.mbt": [ "native", "wasm", "js" ],
+    "docs_wbtest.mbt": [ "native", "wasm", "js" ],
+    "fixture_wbtest.mbt": [ "native", "wasm", "js" ],
+    "openapi_wbtest.mbt": [ "native", "wasm", "js" ],
+    "router_wbtest.mbt": [ "native", "wasm", "js" ],
+    "security_wbtest.mbt": [ "native", "wasm", "js" ],
+    "websocket_wbtest.mbt": [ "native", "wasm", "js" ],
+  },
+)

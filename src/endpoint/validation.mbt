@@ -74,6 +74,16 @@ fn validate_scalar_str(
             ),
           )
       }
+    SFloat =>
+      match @schema.parse_float(v) {
+        Some(_) => ()
+        None =>
+          errs.push(
+            @schema.ValidationError::type_error(
+              loc, "float_parsing", "Input should be a valid number, unable to parse string as a number",
+            ),
+          )
+      }
     SBool =>
       if !(v == "true" ||
         v == "false" ||
@@ -114,6 +124,11 @@ fn scalar_json(base : @schema.Schema, v : String) -> Json {
   match base {
     SInt =>
       match @schema.parse_int(v) {
+        Some(n) => Json(n)
+        None => Json(v)
+      }
+    SFloat =>
+      match @schema.parse_float(v) {
         Some(n) => Json(n)
         None => Json(v)
       }

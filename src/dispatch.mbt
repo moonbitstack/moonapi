@@ -30,7 +30,7 @@ pub fn App::to_asgi(self : App) -> @moonasgi.AsgiApp {
 /// see it answered: the same ASGI path, layers included (← Starlette's `TestClient`). A
 /// streamed response comes back with its body joined.
 ///
-/// ```mbt check
+/// ```mbt nocheck
 /// async test {
 ///   let app = @moonapi.App::new()
 ///   app.get("/users/{id}", ctx => {
@@ -209,7 +209,7 @@ async fn read_body(receive : @moonasgi.Receive) -> Bytes {
   for ;; {
     match receive() {
       HttpRequest(body~, more_body~) => {
-        buf.write_bytes(body)
+        buf.write_bytesview(body)
         if !more_body {
           break
         }

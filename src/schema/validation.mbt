@@ -46,6 +46,59 @@ pub fn parse_int(s : String) -> Int32? {
 }
 
 ///|
+/// Parse a finite JSON-style decimal/scientific number (`None` on empty,
+/// whitespace, underscores, hex, `NaN`, or `Infinity`).
+pub fn parse_float(s : String) -> Double? {
+  let n = s.length()
+  if n == 0 {
+    return None
+  }
+  let mut i = 0
+  let first = s[0].to_int()
+  if first == 0x2D || first == 0x2B {
+    i = 1
+  }
+  let mut digits = 0
+  while i < n && s[i].to_int() >= 0x30 && s[i].to_int() <= 0x39 {
+    digits += 1
+    i += 1
+  }
+  if i < n && s[i].to_int() == 0x2E {
+    i += 1
+    while i < n && s[i].to_int() >= 0x30 && s[i].to_int() <= 0x39 {
+      digits += 1
+      i += 1
+    }
+  }
+  if digits == 0 {
+    return None
+  }
+  if i < n && (s[i].to_int() == 0x65 || s[i].to_int() == 0x45) {
+    i += 1
+    if i < n && (s[i].to_int() == 0x2D || s[i].to_int() == 0x2B) {
+      i += 1
+    }
+    let mut exp_digits = 0
+    while i < n && s[i].to_int() >= 0x30 && s[i].to_int() <= 0x39 {
+      exp_digits += 1
+      i += 1
+    }
+    if exp_digits == 0 {
+      return None
+    }
+  }
+  if i != n {
+    return None
+  }
+  let v = @string.parse_double(s) catch { _ => return None }
+  if v.is_nan() || v.is_inf() {
+    None
+  } else {
+    Some(v)
+  }
+}
+
+///|
 /// One entry in a `422` response's `detail` array, mirroring FastAPI /
 /// pydantic v2: where the error is (`loc`, e.g. `["query", "q"]`), a human
 /// `msg`, and a machine `kind` (serialised as the JSON key `type`).

@@ -4,7 +4,6 @@ import {
   "moonbitstack/moonapi-ecosystem/shared",
   "moonbitstack/moonapi-ecosystem/ann",
   "moonbitstack/mooncat",
-  "moonbitlang/async",
 }
 
 supported_targets = "native"

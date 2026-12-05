@@ -23,3 +23,9 @@ import {
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/json",
 } for "wbtest"
+
+warnings = "-unused_package"
+
+options(
+  targets: { "agent_wbtest.mbt": [ "native", "wasm", "js" ] },
+)

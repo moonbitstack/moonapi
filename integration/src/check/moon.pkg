@@ -8,7 +8,6 @@ import {
   "moonbitstack/moonapi-ecosystem/fns",
   "moonbitstack/moonapi-ecosystem/cls",
   "moonbitlang/core/encoding/utf8",
-  "moonbitlang/async",
 }
 
 supported_targets = "native"

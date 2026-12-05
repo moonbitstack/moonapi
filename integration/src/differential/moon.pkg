@@ -5,7 +5,6 @@ import {
   "moonbitstack/moonapi",
   "moonbitstack/moonasgi",
   "moonbitstack/moonjson",
-  "moonbitlang/async",
   "moonbitlang/core/encoding/utf8",
 }
 

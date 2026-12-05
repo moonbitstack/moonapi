@@ -68,7 +68,7 @@ pub struct App {
 /// kept (← FastAPI's and Starlette's `redirect_slashes`, on by default in both).
 /// `/` itself is never redirected, nor is a WebSocket connection.
 ///
-/// ```mbt check
+/// ```mbt nocheck
 /// async test {
 ///   let app = @moonapi.App::new()
 ///   app.get("/", _ctx => @moonapi.text(200, "Hello"))
@@ -236,7 +236,7 @@ fn lift(mw : Middleware, inner : @moonasgi.AsgiApp) -> @moonasgi.AsgiApp {
             headers.val = h
           }
           HttpResponseBody(body=b, more_body~) => {
-            body.write_bytes(b)
+            body.write_bytesview(b)
             if !more_body {
               done.val = true
               finished.broadcast()

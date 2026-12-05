@@ -82,6 +82,7 @@ async fn answer(http_method : String, target : String) -> String {
 /// One request from the page. A promise rather than a callback: the page awaits
 /// it, and the application runs on the same asynchronous runtime it runs on in
 /// a server.
+#export_name("dispatch")
 pub fn dispatch(
   http_method : String,
   target : String,
@@ -92,6 +93,7 @@ pub fn dispatch(
 ///|
 /// The routes the playground offers, so the page's examples and the application
 /// it sends them to are written once.
+#export_name("routes")
 pub fn routes() -> String {
   let app = playground()
   let lines : Array[String] = []

@@ -2386,3 +2386,33 @@ test "doc pages escape what they are given" {
   let redoc = @openapi.redoc_ui(spec_url="/a\"b", telemetry=true)
   assert_eq(redoc.contains("spec-url=\"/a&quot;b\">"), true)
 }
+
+///|
+async test "float query rejects nonnumeric, nonfinite and out-of-range input" {
+  let app = App::new(docs=None)
+  app.get(
+    "/number",
+    _ctx => text(200, "handler ran"),
+    endpoint=@endpoint.Endpoint::new(params=[
+      @endpoint.Param::new("x", @endpoint.InQuery, schema=@schema.SFloat, constraints=[
+        @schema.Minimum(1.0),
+        @schema.Maximum(10.0),
+      ]),
+    ]),
+  )
+  let q = async fn(raw : Bytes) {
+    app.handle({
+      http_method: "GET",
+      path: "/number",
+      query_string: raw,
+      headers: [],
+      body: b"",
+    })
+  }
+  assert_eq(q(b"x=1.5").status, 200)
+  assert_eq(q(b"x=not-a-number").status, 422)
+  assert_eq(q(b"x=NaN").status, 422)
+  assert_eq(q(b"x=Infinity").status, 422)
+  assert_eq(q(b"x=0.5").status, 422)
+  assert_eq(q(b"x=12.5").status, 422)
+}

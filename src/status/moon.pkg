@@ -16,3 +16,9 @@ import {
 import {
   "moonbitlang/async",
 } for "wbtest"
+
+warnings = "-unused_package"
+
+options(
+  targets: { "events_wbtest.mbt": [ "native", "wasm", "js" ] },
+)

@@ -19,3 +19,7 @@ import {
 // The directory source is native; on other targets `fs` and `io` are unused.
 
 warnings = "-29"
+
+options(
+  targets: { "static_wbtest.mbt": [ "native", "wasm", "js" ] },
+)

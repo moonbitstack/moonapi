@@ -9,3 +9,9 @@ import {
   "moonbitstack/moonasgi/testing",
   "moonbitlang/async",
 } for "wbtest"
+
+warnings = "-unused_package"
+
+options(
+  targets: { "websocket_wbtest.mbt": [ "native", "wasm", "js" ] },
+)
