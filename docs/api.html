@@ -32,7 +32,7 @@
 <a href="#pkg-exceptions"><span class="at">@</span>exceptions<span class="cnt">2</span></a>
 <a href="#pkg-openapi"><span class="at">@</span>openapi<span class="cnt">34</span></a>
 <a href="#pkg-route"><span class="at">@</span>route<span class="cnt">59</span></a>
-<a href="#pkg-schema"><span class="at">@</span>schema<span class="cnt">51</span></a>
+<a href="#pkg-schema"><span class="at">@</span>schema<span class="cnt">52</span></a>
 <a href="#pkg-security"><span class="at">@</span>security<span class="cnt">47</span></a>
 <a href="#pkg-socket"><span class="at">@</span>socket<span class="cnt">24</span></a>
 <a href="#pkg-static"><span class="at">@</span>static<span class="cnt">8</span></a>
@@ -1495,7 +1495,7 @@
   <span class="kind kind-fn">function</span>
   <pre class="sig"><code>pub async fn App::handle(Self, @http.Request) -&gt; @http.Response</code></pre>
   <p class="doc">Run <code>request</code> through the app in-process and return the response, the way a server would see it answered: the same ASGI path, layers included . A streamed response comes back with its body joined.</p>
-<div class="codewrap ex"><button class="copy" type="button">Copy</button><pre class="sig"><code data-lang="mbt check">async test {
+<div class="codewrap ex"><button class="copy" type="button">Copy</button><pre class="sig"><code data-lang="mbt nocheck">async test {
   let app = @moonapi.App::new()
   app.get(&quot;/users/{id}&quot;, ctx =&gt; {
     @moonapi.text(200, &quot;user &quot; + ctx.param(&quot;id&quot;).unwrap())
@@ -1567,7 +1567,7 @@
   <pre class="sig"><code>pub fn App::new(redirect_slashes? : Bool, docs? : Docs?) -&gt; Self</code></pre>
   <p class="doc">Create an empty application. The verification clock defaults to <code>0</code> (Unix epoch); a server sets a real one with <code>App::set_clock</code>, and tests inject a fixed time so token expiry is deterministic.</p>
 <p class="doc"><code>redirect_slashes</code> answers a path that matches no route, but would with its trailing slash added or removed, with a <code>307</code> to that other path, the query kept . <code>/</code> itself is never redirected, nor is a WebSocket connection.</p>
-<div class="codewrap ex"><button class="copy" type="button">Copy</button><pre class="sig"><code data-lang="mbt check">async test {
+<div class="codewrap ex"><button class="copy" type="button">Copy</button><pre class="sig"><code data-lang="mbt nocheck">async test {
   let app = @moonapi.App::new()
   app.get(&quot;/&quot;, _ctx =&gt; @moonapi.text(200, &quot;Hello&quot;))
   let reply = app.handle({
@@ -3357,6 +3357,14 @@ app.view(&quot;/articles&quot;, Articles::{ db })</code></pre></div>
   <pre class="sig"><code>pub fn json_model(Int32, Schema, @json.Json) -&gt; @http.Response</code></pre>
   <p class="doc">A JSON response whose body is <code>value</code> filtered through <code>model</code>. On success a <code>status</code> response carrying only the model&#x27;s declared fields; on a model mismatch a <code>500</code> whose body lists the response-validation errors — the return value didn&#x27;t match what the route promised, which is a server-side fault.</p>
   <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>Schema</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>@json.Json</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>@http.Response</code></p>
+  
+</section>
+
+<section class="api-item" id="schema-parse_float">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn parse_float(String) -&gt; Double?</code></pre>
+  <p class="doc">Parse a finite JSON-style decimal/scientific number (<code>None</code> on empty, whitespace, underscores, hex, <code>NaN</code>, or <code>Infinity</code>).</p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>String</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Double?</code></p>
   
 </section>
 
