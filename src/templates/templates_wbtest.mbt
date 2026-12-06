@@ -136,3 +136,49 @@ test "a template that does not exist is refused" {
   }
   assert_true(refused is None)
 }
+
+///|
+priv struct FakeEngine {
+  prefix : String
+}
+
+///|
+impl @spec.TemplateEngine for FakeEngine with fn has_template(_self, name) {
+  name == "hello.html"
+}
+
+///|
+impl @spec.TemplateEngine for FakeEngine with fn render_values(
+  self,
+  name,
+  values,
+) {
+  if name != "hello.html" {
+    raise @spec.unknown("template", name)
+  }
+  let who = match values.get("who") {
+    Some(Text(s)) => s
+    _ => "world"
+  }
+  self.prefix + ":" + who
+}
+
+///|
+impl @spec.TemplateEngine for FakeEngine with fn render_source(
+  self,
+  source,
+  _values,
+) {
+  self.prefix + ":" + source.to_owned()
+}
+
+///|
+test "custom TemplateEngine plugs into Templates::of_engine" {
+  let t = Templates::of_engine(FakeEngine::{ prefix: "diy", })
+  let resp = t.response(
+    request_at("/"),
+    "hello.html",
+    context=Map([("who", "leo")]),
+  )
+  assert_eq(body_of(resp), "diy:leo")
+}

@@ -14,8 +14,8 @@ import {
   "moonbitstack/moonapi/security",
   "moonbitstack/moonapi/socket",
   "moonbitstack/moonapi/status",
+  "moonbitstack/moonasgi-mid",
   "moonbitstack/moonasgi/http",
-  "moonbitstack/moonasgi/mid",
   "moonbitstack/moonasgi/spec",
   "moonbitstack/moondate",
   "moonbitstack/moonhttp/cookie",
@@ -256,7 +256,7 @@ pub fn with_constraints(@json.Json, Array[@schema.Constraint], @schema.OpenApiVe
 // Types and methods
 pub struct App {
   router : @route.Router
-  layers : Array[&@mid.Layer]
+  layers : Array[&@moonasgi-mid.Layer]
   exception_handlers : Array[(@ctx.Context, Error) -> @http.Response?]
   security_schemes : Array[@security.DeclaredScheme]
   enforcers : Map[String, (@ctx.Context, @security.SecurityScopes, Int64) -> Result[@security.AuthenticatedUser, @http.Response]]
@@ -283,7 +283,7 @@ pub fn App::get(Self, String, async (@ctx.Context) -> @http.Response, summary? :
 pub async fn App::handle(Self, @http.Request) -> @http.Response
 pub fn App::head(Self, String, async (@ctx.Context) -> @http.Response, summary? : String, description? : String, tags? : Array[String], deprecated? : Bool, operation_id? : String, status_code? : Int32, response_class? : @status.ResponseClass, responses? : Array[@endpoint.ResponseSpec], name? : String, endpoint? : @endpoint.Endpoint, security? : Array[@security.SecurityRequirement], dependencies? : Array[String], include_in_schema? : Bool, validate? : Bool, openapi_extra? : @json.Json, callbacks? : Array[@route.Route], hoops? : Array[async (@ctx.Context, async (@ctx.Context) -> @route.Reply) -> @route.Reply], regex? : String, glob? : String) -> Unit
 pub fn App::include_router(Self, @route.Router, prefix? : String, tags? : Array[String], security? : Array[@security.SecurityRequirement], dependencies? : Array[String], responses? : Array[@endpoint.ResponseSpec], deprecated? : Bool, include_in_schema? : Bool, hoops? : Array[async (@ctx.Context, async (@ctx.Context) -> @route.Reply) -> @route.Reply]) -> Unit
-pub fn App::layer(Self, &@mid.Layer) -> Unit
+pub fn App::layer(Self, &@moonasgi-mid.Layer) -> Unit
 pub fn App::middleware(Self, async (@http.Request, async (@http.Request) -> @http.Response) -> @http.Response) -> Unit
 pub fn App::mount(Self, String, Self) -> Unit
 pub fn App::mount_asgi(Self, String, async (@spec.Scope, async () -> @spec.Event, async (@spec.Event) -> Unit) -> Unit) -> Unit

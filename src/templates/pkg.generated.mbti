@@ -16,10 +16,10 @@ import {
 
 // Types and methods
 pub struct Templates {
-  env : @moonpug.Env
   // private fields
 }
 pub fn Templates::new(@moonpug.Env, processors? : Array[(@ctx.Context) -> Map[String, @json.Json]], url_for? : (String, Map[String, String]) -> String?) -> Self
+pub fn Templates::of_engine(&@spec.TemplateEngine, processors? : Array[(@ctx.Context) -> Map[String, @json.Json]], url_for? : (String, Map[String, String]) -> String?) -> Self
 pub fn Templates::response(Self, @ctx.Context, String, context? : Map[String, @json.Json], status? : Int32, media_type? : String, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Map[String, @json.Json]]) -> @http.Response raise @spec.Refused
 
 // Type aliases

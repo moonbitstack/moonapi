@@ -89,29 +89,9 @@ and disconnect handling included.
 
 ## Handing the API to an agent
 
-`moonbitstack/moonapi/agent` turns the document into an MCP service and a skill,
-mounted like the pages are:
-
-```moonbit
-async test {
-  let app = @moonapi.App::new()
-  app.get("/pets", _ctx => @moonapi.text(200, "pets"), summary="List pets")
-  app.describe(title="petstore")
-  @agent.expose(app)
-  let skill = app.handle({
-    http_method: "GET",
-    path: "/SKILL.md",
-    query_string: b"",
-    headers: [],
-    body: b"",
-  })
-  assert_eq(skill.status, 200)
-  assert_eq(
-    @utf8.decode_lossy(skill.body).contains("| `get_pets` | `GET /pets` |"),
-    true,
-  )
-}
-```
+[`moonbitstack/moonapi-mcp`](https://mooncakes.io/docs/moonbitstack/moonapi-mcp) turns the
+document into an MCP service at `/mcp` and a skill at `/SKILL.md`, mounted like the
+documentation pages are (see `bridges/mcp/README.md`).
 
 ## Rules that catch people out
 

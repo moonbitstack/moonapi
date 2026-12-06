@@ -4,7 +4,7 @@
 import {
   "moonbitstack/moonapi",
   "moonbitstack/moonasgi",
-  "moonbitstack/moonasgi/mid",
+  "moonbitstack/moonasgi-mid" @mid,
   "moonbitstack/moonmodel",
   "moonbitstack/moonmodel/sql",
   "moonbitstack/moonorm",

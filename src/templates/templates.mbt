@@ -5,15 +5,15 @@ pub type Processor = (@ctx.Context) -> Map[String, Json]
 
 ///|
 /// Templates rendered into HTML responses (← Starlette's `Jinja2Templates`), over
-/// a moonpug environment, which holds the loader, the settings, the filters and
-/// the globals.
+/// any `moonpug/spec.TemplateEngine` (by default a `moonpug.Env`, which holds
+/// the loader, the settings, the filters and the globals).
 ///
 /// Every template sees `request`: its `method`, `url`, `path`, `root_path`, the
 /// first value of each `query` parameter, the `headers` and the path `params`.
 /// Given `url_for`, it also sees `url_for(name, **params)`, which resolves a named
 /// route; pass `(name, params) => app.url_for(name, params~)`.
 pub struct Templates {
-  env : @moonpug.Env
+  priv engine : &@spec.TemplateEngine
   priv processors : Array[Processor]
   priv url_for : ((String, Map[String, String]) -> String?)?
 }
@@ -24,7 +24,17 @@ pub fn Templates::new(
   processors~ : Array[Processor] = [],
   url_for? : (String, Map[String, String]) -> String?,
 ) -> Templates {
-  { env, processors, url_for, }
+  { engine: env, processors, url_for, }
+}
+
+///|
+/// Build `Templates` over any custom `@moonpug/spec.TemplateEngine`.
+pub fn Templates::of_engine(
+  engine : &@spec.TemplateEngine,
+  processors~ : Array[Processor] = [],
+  url_for? : (String, Map[String, String]) -> String?,
+) -> Templates {
+  { engine, processors, url_for, }
 }
 
 ///|
@@ -87,7 +97,7 @@ pub fn Templates::response(
       }
     })
   }
-  let page = self.env.template(name).render_values(values)
+  let page = self.engine.render_values(name, values)
   @moonasgi.Response::new(
     status,
     [("content-type", media_type)],

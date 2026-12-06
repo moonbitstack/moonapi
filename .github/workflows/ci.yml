@@ -97,7 +97,8 @@ jobs:
         run: moon run src/examples/28-templates | grep -q 'href="/users/8"'
 
       - name: the agent example answers through the mounted service
-        run: moon run src/examples/29-agents | grep -q '"text":"pet 7"'
+        shell: bash
+        run: (cd bridges/mcp && moon run src/examples/29-agents) | grep -q '"text":"pet 7"'
 
       - name: the docs example serves four readers
         run: moon run src/examples/22-docs-ui | grep -q '/redocly -> 200'

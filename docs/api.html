@@ -25,7 +25,6 @@
     <h4>Packages</h4>
     <div class="side-nav">
       <a href="#pkg-moonapi"><span class="at">@</span>moonapi<span class="cnt">215</span></a>
-<a href="#pkg-agent"><span class="at">@</span>agent<span class="cnt">4</span></a>
 <a href="#pkg-ctx"><span class="at">@</span>ctx<span class="cnt">33</span></a>
 <a href="#pkg-di"><span class="at">@</span>di<span class="cnt">5</span></a>
 <a href="#pkg-endpoint"><span class="at">@</span>endpoint<span class="cnt">24</span></a>
@@ -37,7 +36,7 @@
 <a href="#pkg-socket"><span class="at">@</span>socket<span class="cnt">24</span></a>
 <a href="#pkg-static"><span class="at">@</span>static<span class="cnt">8</span></a>
 <a href="#pkg-status"><span class="at">@</span>status<span class="cnt">105</span></a>
-<a href="#pkg-templates"><span class="at">@</span>templates<span class="cnt">4</span></a>
+<a href="#pkg-templates"><span class="at">@</span>templates<span class="cnt">5</span></a>
     </div>
   </aside>
   <main class="content">
@@ -84,10 +83,10 @@
 
 <section class="api-item" id="moonapi-App">
   <span class="kind kind-struct">struct</span>
-  <pre class="sig"><code>pub struct App { router : @route.Router layers : Array[&amp;@mid.Layer] exception_handlers : Array[(@ctx.Context, Error) -&gt; @http.Response?] security_schemes : Array[@security.DeclaredScheme] enforcers : Map[String, (@ctx.Context, @security.SecurityScopes, Int64) -&gt; Result[@security.AuthenticatedUser, @http.Response]] status_handlers : Map[Int32, (@ctx.Context) -&gt; @http.Response] mounts : Array[(String, Mount)] startup_hooks : Array[async (Map[String, @json.Json]) -&gt; Unit] shutdown_hooks : Array[async (Map[String, @json.Json]) -&gt; Unit] mut info : @openapi.ApiInfo mut clock : () -&gt; Int64 mut deps : @di.Deps? redirect_slashes : Bool webhooks : @route.Router mut docs : Docs? mut docs_served : Bool }</code></pre>
+  <pre class="sig"><code>pub struct App { router : @route.Router layers : Array[&amp;@moonasgi-mid.Layer] exception_handlers : Array[(@ctx.Context, Error) -&gt; @http.Response?] security_schemes : Array[@security.DeclaredScheme] enforcers : Map[String, (@ctx.Context, @security.SecurityScopes, Int64) -&gt; Result[@security.AuthenticatedUser, @http.Response]] status_handlers : Map[Int32, (@ctx.Context) -&gt; @http.Response] mounts : Array[(String, Mount)] startup_hooks : Array[async (Map[String, @json.Json]) -&gt; Unit] shutdown_hooks : Array[async (Map[String, @json.Json]) -&gt; Unit] mut info : @openapi.ApiInfo mut clock : () -&gt; Int64 mut deps : @di.Deps? redirect_slashes : Bool webhooks : @route.Router mut docs : Docs? mut docs_served : Bool }</code></pre>
   <p class="doc">A moonapi application: routes and WebSocket routes, the layers around them, exception and per-status handlers, mounts, the security schemes the OpenAPI document surfaces (with their runtime enforcers), lifespan hooks, and the verification clock. Compiles to an ASGI application any server (mooncat) can run.</p>
   
-  <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>router</td><td><code>@route.Router</code></td></tr><tr><td class='pname'>layers</td><td><code>Array[&amp;@mid.Layer]</code></td></tr><tr><td class='pname'>exception_handlers</td><td><code>Array[(@ctx.Context, Error) -&gt; @http.Response?]</code></td></tr><tr><td class='pname'>security_schemes</td><td><code>Array[@security.DeclaredScheme]</code></td></tr><tr><td class='pname'>enforcers</td><td><code>Map[String, (@ctx.Context, @security.SecurityScopes, Int64) -&gt; Result[@security.AuthenticatedUser, @http.Response]]</code></td></tr><tr><td class='pname'>status_handlers</td><td><code>Map[Int32, (@ctx.Context) -&gt; @http.Response]</code></td></tr><tr><td class='pname'>mounts</td><td><code>Array[(String, Mount)]</code></td></tr><tr><td class='pname'>startup_hooks</td><td><code>Array[async (Map[String, @json.Json]) -&gt; Unit]</code></td></tr><tr><td class='pname'>shutdown_hooks</td><td><code>Array[async (Map[String, @json.Json]) -&gt; Unit]</code></td></tr><tr><td class='pname'>info <span class=mut>mut</span></td><td><code>@openapi.ApiInfo</code></td></tr><tr><td class='pname'>clock <span class=mut>mut</span></td><td><code>() -&gt; Int64</code></td></tr><tr><td class='pname'>deps <span class=mut>mut</span></td><td><code>@di.Deps?</code></td></tr><tr><td class='pname'>redirect_slashes</td><td><code>Bool</code></td></tr><tr><td class='pname'>webhooks</td><td><code>@route.Router</code></td></tr><tr><td class='pname'>docs <span class=mut>mut</span></td><td><code>Docs?</code></td></tr><tr><td class='pname'>docs_served <span class=mut>mut</span></td><td><code>Bool</code></td></tr></tbody></table>
+  <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>router</td><td><code>@route.Router</code></td></tr><tr><td class='pname'>layers</td><td><code>Array[&amp;@moonasgi-mid.Layer]</code></td></tr><tr><td class='pname'>exception_handlers</td><td><code>Array[(@ctx.Context, Error) -&gt; @http.Response?]</code></td></tr><tr><td class='pname'>security_schemes</td><td><code>Array[@security.DeclaredScheme]</code></td></tr><tr><td class='pname'>enforcers</td><td><code>Map[String, (@ctx.Context, @security.SecurityScopes, Int64) -&gt; Result[@security.AuthenticatedUser, @http.Response]]</code></td></tr><tr><td class='pname'>status_handlers</td><td><code>Map[Int32, (@ctx.Context) -&gt; @http.Response]</code></td></tr><tr><td class='pname'>mounts</td><td><code>Array[(String, Mount)]</code></td></tr><tr><td class='pname'>startup_hooks</td><td><code>Array[async (Map[String, @json.Json]) -&gt; Unit]</code></td></tr><tr><td class='pname'>shutdown_hooks</td><td><code>Array[async (Map[String, @json.Json]) -&gt; Unit]</code></td></tr><tr><td class='pname'>info <span class=mut>mut</span></td><td><code>@openapi.ApiInfo</code></td></tr><tr><td class='pname'>clock <span class=mut>mut</span></td><td><code>() -&gt; Int64</code></td></tr><tr><td class='pname'>deps <span class=mut>mut</span></td><td><code>@di.Deps?</code></td></tr><tr><td class='pname'>redirect_slashes</td><td><code>Bool</code></td></tr><tr><td class='pname'>webhooks</td><td><code>@route.Router</code></td></tr><tr><td class='pname'>docs <span class=mut>mut</span></td><td><code>Docs?</code></td></tr><tr><td class='pname'>docs_served <span class=mut>mut</span></td><td><code>Bool</code></td></tr></tbody></table>
 </section>
 
 <section class="api-item" id="moonapi-AuthenticatedUser">
@@ -1531,9 +1530,9 @@
 
 <section class="api-item" id="moonapi-App-layer">
   <span class="kind kind-fn">function</span>
-  <pre class="sig"><code>pub fn App::layer(Self, &amp;@mid.Layer) -&gt; Unit</code></pre>
+  <pre class="sig"><code>pub fn App::layer(Self, &amp;@moonasgi-mid.Layer) -&gt; Unit</code></pre>
   <p class="doc">Wrap the application in <code>layer</code>, a moonasgi ASGI middleware <code>add_middleware</code>): moonasgi&#x27;s <code>Cors</code>, <code>Gzip</code>, <code>TrustedHosts</code>, <code>HttpsRedirect</code> and <code>ServerErrors</code>, or one of your own. The first registered is the outermost, layers and <code>middleware</code> alike, and they wrap mounted applications too.</p>
-  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>&amp;@mid.Layer</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Unit</code></p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>&amp;@moonasgi-mid.Layer</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Unit</code></p>
   
 </section>
 
@@ -1829,46 +1828,6 @@
   <pre class="sig"><code>pub fn RouteMatch::to_repr(Self) -&gt; @debug.Repr</code></pre>
   
   <p class="returns">Returns <code>@debug.Repr</code></p>
-  
-</section>
-</section>
-<section class="pkg-section" id="pkg-agent"><h2><span class="at">@</span>agent</h2><p class="pkg-desc">Package <code>moonbitstack/moonapi/agent</code>.</p>
-<h3 class="grp">Types</h3>
-
-<section class="api-item" id="agent-Exposure">
-  <span class="kind kind-struct">struct</span>
-  <pre class="sig"><code>pub(all) struct Exposure { mcp_url : String? skill_url : String? name : String? instructions : String? document_url : String? tags : Array[String] }</code></pre>
-  <p class="doc">What an application offers agents. <code>mcp_url</code> is where the MCP endpoint answers (streamable HTTP), <code>skill_url</code> where the skill document is served; <code>None</code> leaves that one off.</p>
-<p class="doc"><code>name</code> is what the tools and the skill call the API — the document&#x27;s own title when left out. <code>instructions</code> is added to the skill and to the MCP server&#x27;s own instructions, for what a description cannot say. <code>document_url</code> is the document the skill points at, when the application publishes one. <code>tags</code> limits both to the operations carrying one of them, so an application can show an agent a corner of itself rather than all of it.</p>
-  
-  <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>mcp_url</td><td><code>String?</code></td></tr><tr><td class='pname'>skill_url</td><td><code>String?</code></td></tr><tr><td class='pname'>name</td><td><code>String?</code></td></tr><tr><td class='pname'>instructions</td><td><code>String?</code></td></tr><tr><td class='pname'>document_url</td><td><code>String?</code></td></tr><tr><td class='pname'>tags</td><td><code>Array[String]</code></td></tr></tbody></table>
-</section>
-<h3 class="grp">Constants &amp; values</h3>
-
-<section class="api-item" id="agent-exposure">
-  <span class="kind kind-let">value</span>
-  <pre class="sig"><code>pub let exposure : Exposure</code></pre>
-  <p class="doc">The offer an application makes unless told otherwise: the MCP endpoint at <code>/mcp</code>, the skill at <code>/SKILL.md</code>, every documented operation.</p>
-  
-  
-</section>
-<h3 class="grp">Functions</h3>
-
-<section class="api-item" id="agent-expose">
-  <span class="kind kind-fn">function</span>
-  <pre class="sig"><code>pub fn expose(@moonapi.App, exposure? : Exposure) -&gt; Unit</code></pre>
-  <p class="doc">Offer <code>app</code> to agents, in one call agent rather than a person). Every documented operation becomes one MCP tool: its parameters and its body are the tool&#x27;s arguments, and calling the tool calls the route in-process, through the same ASGI path a server uses, so the answer an agent gets and the answer a client gets are the same bytes.</p>
-<p class="doc">The skill served at <code>skill_url</code> is a <code>SKILL.md</code> for the API: what it is, how to reach it, and every tool with its arguments. The MCP server carries the same document as a resource, so a client that reads resources instead of asking for them finds it there too.</p>
-<p class="doc">The tool table is built from the document as it stands at the first request, not at this call, so routes registered after it are still offered.</p>
-  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>@moonapi.App</code></td><td class=''>required</td></tr><tr><td class='pname opt'>exposure</td><td><code>Exposure</code></td><td class='opt'>optional</td></tr></tbody></table><p class="returns">Returns <code>Unit</code></p>
-  
-</section>
-
-<section class="api-item" id="agent-skill_of">
-  <span class="kind kind-fn">function</span>
-  <pre class="sig"><code>pub fn skill_of(@moonapi.App, Exposure) -&gt; String</code></pre>
-  <p class="doc">The <code>SKILL.md</code> of an API generated instead of written by hand): frontmatter naming it and saying when to read it, then how to reach the API, every tool it offers, and the rules that keep a caller from misreading an answer.</p>
-  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>@moonapi.App</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>Exposure</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>String</code></p>
   
 </section>
 </section>
@@ -5229,11 +5188,11 @@ app.view(&quot;/articles&quot;, Articles::{ db })</code></pre></div>
 
 <section class="api-item" id="templates-Templates">
   <span class="kind kind-struct">struct</span>
-  <pre class="sig"><code>pub struct Templates { env : @moonpug.Env // private fields }</code></pre>
-  <p class="doc">Templates rendered into HTML responses , over a moonpug environment, which holds the loader, the settings, the filters and the globals.</p>
+  <pre class="sig"><code>pub struct Templates { // private fields }</code></pre>
+  <p class="doc">Templates rendered into HTML responses , over any <code>moonpug/spec.TemplateEngine</code> (by default a <code>moonpug.Env</code>, which holds the loader, the settings, the filters and the globals).</p>
 <p class="doc">Every template sees <code>request</code>: its <code>method</code>, <code>url</code>, <code>path</code>, <code>root_path</code>, the first value of each <code>query</code> parameter, the <code>headers</code> and the path <code>params</code>. Given <code>url_for</code>, it also sees <code>url_for(name, **params)</code>, which resolves a named route; pass <code>(name, params) =&gt; app.url_for(name, params~)</code>.</p>
   
-  <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>env</td><td><code>@moonpug.Env</code></td></tr></tbody></table>
+  
 </section>
 <h3 class="grp">Methods on <code>Templates</code></h3>
 
@@ -5242,6 +5201,14 @@ app.view(&quot;/articles&quot;, Articles::{ db })</code></pre></div>
   <pre class="sig"><code>pub fn Templates::new(@moonpug.Env, processors? : Array[(@ctx.Context) -&gt; Map[String, @json.Json]], url_for? : (String, Map[String, String]) -&gt; String?) -&gt; Self</code></pre>
   
   <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>@moonpug.Env</code></td><td class=''>required</td></tr><tr><td class='pname opt'>processors</td><td><code>Array[(@ctx.Context) -&gt; Map[String, @json.Json]]</code></td><td class='opt'>optional</td></tr><tr><td class='pname opt'>url_for</td><td><code>(String, Map[String, String]) -&gt; String?</code></td><td class='opt'>optional</td></tr></tbody></table><p class="returns">Returns <code>Self</code></p>
+  
+</section>
+
+<section class="api-item" id="templates-Templates-of_engine">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Templates::of_engine(&amp;@spec.TemplateEngine, processors? : Array[(@ctx.Context) -&gt; Map[String, @json.Json]], url_for? : (String, Map[String, String]) -&gt; String?) -&gt; Self</code></pre>
+  <p class="doc">Build <code>Templates</code> over any custom <code>@moonpug/spec.TemplateEngine</code>.</p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>&amp;@spec.TemplateEngine</code></td><td class=''>required</td></tr><tr><td class='pname opt'>processors</td><td><code>Array[(@ctx.Context) -&gt; Map[String, @json.Json]]</code></td><td class='opt'>optional</td></tr><tr><td class='pname opt'>url_for</td><td><code>(String, Map[String, String]) -&gt; String?</code></td><td class='opt'>optional</td></tr></tbody></table><p class="returns">Returns <code>Self</code></p>
   
 </section>
 

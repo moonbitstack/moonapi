@@ -50,7 +50,7 @@ jobs:
         run: |
           moon build --target js --release src/examples/browser
           mkdir -p docs/engine
-          cp _build/js/release/build/examples/browser/browser.js docs/engine/moonapi.js
+          cp _build/js/release/build/moonbitstack/moonapi/examples/browser/browser.js docs/engine/moonapi.js
 
       - name: configure pages
         uses: actions/configure-pages@v6

@@ -221,45 +221,16 @@ key, which reaches it through `ui_extra`.
 ## Agents
 
 The same document, described once, is what an agent needs as well.
-`@moonapi.agent.expose(app)` mounts an MCP service at `/mcp` and serves a skill
+[`moonbitstack/moonapi-mcp`](bridges/mcp) mounts an MCP service at `/mcp` and serves a skill
 at `/SKILL.md`: every documented operation becomes one tool, its parameters and
 its body are the tool's arguments, and calling a tool calls the route in-process,
 so an agent and a client get the same bytes.
 
-```moonbit
-async test {
-  let app = @moonapi.App::new()
-  app.get(
-    "/pets/{id}",
-    ctx => @moonapi.text(200, "pet " + ctx.param("id").unwrap_or("")),
-    summary="Fetch one pet",
-    endpoint=@endpoint.Endpoint::new(
-      params=[@endpoint.Param::new("id", @endpoint.InPath, schema=SStr)],
-    ),
-  )
-  app.describe(title="petstore")
-  @agent.expose(app)
-
-  let skill = app.handle({
-    http_method: "GET",
-    path: "/SKILL.md",
-    query_string: b"",
-    headers: [],
-    body: b"",
-  })
-  assert_eq(skill.header("content-type"), Some("text/markdown; charset=utf-8"))
-  let markdown = @utf8.decode_lossy(skill.body)
-  assert_eq(markdown.contains("- MCP endpoint: `/mcp`"), true)
-  assert_eq(markdown.contains("| `get_pets_id` | `GET /pets/{id}` |"), true)
-}
-```
-
 `Exposure` says where either half is served, what the API is called, and which
 tags are offered; `None` for a URL leaves that half off. Neither the service nor
 the skill joins the document, so turning them on does not change what a client
-reads. The package is imported by name — `moonbitstack/moonapi/agent` — because
-it brings the MCP library with it, which a program that does not talk to agents
-should not have to link.
+reads. Keeping it in its own module keeps the MCP dependency out of programs that
+do not talk to agents.
 
 ## Serving
 
@@ -349,14 +320,13 @@ moon run src/examples/02-routing --target native
 
 Each concern is its own subpackage, so a program links the parts it uses. The
 root re-exports all of them, so `@moonapi.App`, `@moonapi.text` and the rest work
-as they always did. `templates`, `static` and `agent` are the exception: they bring
+as they always did. `templates` and `static` are the exception: they bring
 dependencies of their own, so a program imports them by name.
 
 |  Package  | What it holds | Depends on |
-|:--:|:--|:--|
+|:--|:--|:--|
 | `moonapi` | `App` and its methods, the façade | everything below |
-| `moonapi/agent` | `expose`: the document as MCP tools and as a skill | moonmcp |
-| `moonapi/templates` | `Templates`: pages rendered into responses, with `request` and `url_for`; `load_directory` (native) | moonpug, `ctx` |
+| `moonapi/templates` | `Templates`: pages rendered into responses, with `request` and `url_for`; `load_directory` (native) | `moonpug/spec`, `ctx` |
 | `moonapi/static` | `serve`, a `Source` trait, `Memory` and `Directory` (native) | `ctx` |
 | `moonapi/route` | `Route`, `WsRoute`, `Router`, path templates; `Method` from moonhttp | `ctx`, `endpoint`, `security`, `socket` |
 | `moonapi/cmd/routes` | the annotation generator, run as a build rule | moonast |
@@ -369,6 +339,12 @@ dependencies of their own, so a program imports them by name.
 | `moonapi/socket` | the live WebSocket connection | nothing |
 | `moonapi/status` | response helpers, streams, SSE, cookies, status constants | nothing |
 | `moonapi/di` | dependency injection | nothing |
+
+### Bridges
+
+| Module | Directory | What it bridges |
+|:--|:--|:--|
+| `moonbitstack/moonapi-mcp` | [`bridges/mcp`](bridges/mcp) | exposes the OpenAPI document as MCP tools and `/SKILL.md` |
 
 **Constructors are written without the package.** `pub using` re-exports types
 but not their constructors, so `@moonapi.OpenApi31` does not resolve. Wherever
@@ -400,7 +376,7 @@ is not known is a raised error, where the subpackage is named:
 - **WebSocket routes** — `App::websocket(path, handler)` over the moonasgi WebSocket protocol. The async handler holds the live connection: `accept` (with a subprotocol and headers), `receive` / `receive_text` / `receive_bytes` / `receive_json`, the matching `send_*`, and `close`. It can speak first and answer as messages arrive; a client that leaves raises `Disconnected(code~, reason~)` out of `receive`, which ends the handler quietly unless it catches it. A route takes `security`, `dependencies` and a `name` like an HTTP route; a refused connection is declined at the handshake with the HTTP answer where the server allows it, or close code 1008. The moonasgi test client's `websocket` drives a route in-process.
 - **Security schemes** — the six OpenAPI shapes (OAuth2 password and authorization-code flows, HTTP bearer / basic / digest, an API key in a header / query / cookie, and OpenID Connect) are emitted in each dialect's form: `components/securitySchemes` in 3.x, `securityDefinitions` in 2.0, where an `http` scheme becomes the standard `apiKey`-in-`Authorization` workaround and OpenID Connect — which 2.0 cannot express — is left out rather than described as something it is not.
 - **Documentation readers** — `/openapi.json`, `/docs`, `/redoc` and `/redocly` are on by default (`App::new(docs=None)` to leave them off, `enable_docs(...)` or a `Docs` record to change them), all of them with `include_in_schema=false` so turning documentation on does not change the document. `/docs` serves the Scalar reference by default and Swagger UI with `ui=Swagger`, ReDoc with `ui=Redoc` and Redocly's reference with `ui=Redocly` (with its OAuth2 redirect page and `init_oauth` where the reader has a flow to start); `/redoc` and `/redocly` serve those two whatever `/docs` serves, so one application can offer several. Every reader is loaded at a pinned version from a CDN and every page wears the same theme — the palette, the faces, the mark, the thin scrollbars and a bar naming the application — with `theme=Plain` leaving the reader exactly as its maker ships it. Behind a proxy the pages and the document's servers follow the ASGI `root_path`, and Redocly's licence key arrives through `ui_extra`. `scalar_ui()`, `swagger_ui()`, `redoc_ui()` and `redocly_ui()` return the pages alone, for an app that serves them under its own paths or behind its own guard.
-- **Agent interface** — `@moonapi.agent.expose(app)` turns the document into an MCP service mounted at `/mcp` and a `SKILL.md` served at `/SKILL.md` (← the shape `api-to-mcp` and `oas2mcp` established). Each documented operation is one tool named after its `operationId`, or after the method and the path when it has none; its path and query parameters and its JSON body are the tool's arguments, with `$ref`s inlined so a schema stands on its own; and a call runs the route in-process, so the answer is the one a client gets, byte for byte. A status of 400 or above comes back marked as an error with the body intact. `Exposure` moves either half, renames the API and limits the offer to some tags; the MCP server also carries the skill as a resource, so a client that reads resources finds it there.
+- **Agent interface** — `@agent.expose(app)` from [`moonbitstack/moonapi-mcp`](bridges/mcp) turns the document into an MCP service mounted at `/mcp` and a `SKILL.md` served at `/SKILL.md` (← the shape `api-to-mcp` and `oas2mcp` established). Each documented operation is one tool named after its `operationId`, or after the method and the path when it has none; its path and query parameters and its JSON body are the tool's arguments, with `$ref`s inlined so a schema stands on its own; and a call runs the route in-process, so the answer is the one a client gets, byte for byte. A status of 400 or above comes back marked as an error with the body intact. `Exposure` moves either half, renames the API and limits the offer to some tags; the MCP server also carries the skill as a resource, so a client that reads resources finds it there.
 - **Templates** — `moonapi/templates` renders moonpug templates into responses: every page sees `request`, `url_for` resolves named routes, context processors add names to every page, and where the call's `context` and a processor name the same thing the rule is published (`wins`, `clash`). `load_directory` reads a template tree once on native.
 - **Static files** — `moonapi/static` serves a `Source` under a mount with the same conditional and range handling as `Context::serve`, a `405` for anything but `GET` and `HEAD`, no way out of the source, and an `html` mode with indexes, the trailing-slash redirect and a `404.html`. `Memory` works on every target, `Directory` reads the disk on native, and a source of your own is one trait implementation.
 - **Lifespan hooks** — `App::on_startup` / `App::on_shutdown`, driven over the ASGI lifespan protocol. Startup in registration order, shutdown in reverse, so a resource is released before whatever opened it. A hook gets the lifespan state, and what it stores there reaches every request as `ctx.state()`. The moonasgi test client's `lifespan` runs the same thing in-process.

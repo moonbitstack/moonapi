@@ -2,7 +2,7 @@ import {
   "moonbitlang/async",
   "moonbitstack/moonapi",
   "moonbitstack/moonasgi",
-  "moonbitstack/moonasgi/mid",
+  "moonbitstack/moonasgi-mid" @mid,
   "moonbitlang/core/encoding/utf8",
 }
 
