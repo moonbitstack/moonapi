@@ -669,7 +669,7 @@ SHELL = """<!doctype html>
 <body>
 <header class="topbar">
   <a class="brand" href="index.html">
-    <img src="assets/logo.svg" alt="" width="24" height="24" style="vertical-align:-5px;margin-right:8px">
+    <img src="assets/logo.svg" alt="" width="24" height="24" style="flex:none">
     <span class="name">moon<b>api</b></span>
   </a>
   {nav}
