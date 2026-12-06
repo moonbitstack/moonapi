@@ -572,7 +572,18 @@ for path in ["/openapi.json", "/docs", "/redoc", "/redocly"] {</code></pre></div
       <span class="tag">29-agents</span>
       <h3>Serve the API to agents</h3>
       <p>The same document as an MCP service at /mcp and a skill at /SKILL.md: each operation one tool, called over the mounted endpoint, answering what a client answers.</p>
-      <div class="codewrap"><pre><code><span class='muted'>(no preview)</span></code></pre></div>
+      <div class="codewrap"><pre><code>let app = @moonapi.App::new()
+app.get(
+  "/pets",
+  _ctx =&gt; @moonapi.json(200, Json([Json("Rex"), Json("Milo")])),
+  summary="List the pets",
+  tags=["pets"],
+)
+app.get(
+  "/pets/{id}",
+  ctx =&gt; @moonapi.text(200, "pet " + ctx.param("id").unwrap_or("")),
+  summary="Fetch one pet",
+  endpoint=@endpoint.Endpoint::new(params=[</code></pre></div>
       <a class="src" href="https://github.com/moonbitstack/moonapi/tree/master/src/examples/29-agents" target="_blank" rel="noopener">View source on GitHub &rarr;</a>
     </article>
     </div>
