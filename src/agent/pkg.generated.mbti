@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbitstack/moonapi-mcp"
+package "moonbitstack/moonapi/agent"
 
 import {
   "moonbitstack/moonapi",

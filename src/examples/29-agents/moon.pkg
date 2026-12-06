@@ -1,7 +1,7 @@
 import {
   "moonbitlang/async",
   "moonbitstack/moonapi",
-  "moonbitstack/moonapi-mcp" @agent,
+  "moonbitstack/moonapi/agent",
   "moonbitstack/moonapi/endpoint",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/json",

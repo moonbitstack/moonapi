@@ -1,6 +1,6 @@
 name = "moonbitstack/moonapi"
 
-version = "0.19.0"
+version = "0.20.0"
 
 readme = "README.md"
 
@@ -61,8 +61,7 @@ description = "A typed web framework for MoonBit."
 import {
   "moonbitlang/async@0.22.11",
   "moonbitlang/parser@0.4.9",
-  "moonbitstack/moonasgi@0.12.0",
-  "moonbitstack/moonasgi-mid@0.1.0",
+  "moonbitstack/moonasgi@0.13.0",
   "moonbitstack/moonast@0.3.3",
   "moonbitstack/moonbase@0.5.2",
   "moonbitstack/mooncred@0.9.0",
@@ -71,6 +70,7 @@ import {
   "moonbitstack/moonhttp@0.16.2",
   "moonbitstack/moonjson@0.5.2",
   "moonbitstack/moonknob@0.2.2",
+  "moonbitstack/moonmcp@0.2.4",
   "moonbitstack/moonmime@0.3.2",
   "moonbitstack/moonmodel@0.2.2",
   "moonbitstack/moonpug@0.3.0",

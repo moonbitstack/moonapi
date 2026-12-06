@@ -89,9 +89,9 @@ and disconnect handling included.
 
 ## Handing the API to an agent
 
-[`moonbitstack/moonapi-mcp`](https://mooncakes.io/docs/moonbitstack/moonapi-mcp) turns the
+`moonapi/agent` turns the
 document into an MCP service at `/mcp` and a skill at `/SKILL.md`, mounted like the
-documentation pages are (see `bridges/mcp/README.md`).
+documentation pages are.
 
 ## Rules that catch people out
 

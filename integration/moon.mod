@@ -14,10 +14,8 @@ description = "A full service, and one description of a task driving moonapi's v
 
 import {
   "moonbitlang/async@0.22.11",
-  "moonbitstack/moonapi@0.19.0",
-  "moonbitstack/moonapi-mcp@0.1.0",
-  "moonbitstack/moonasgi@0.12.0",
-  "moonbitstack/moonasgi-mid@0.1.0",
+  "moonbitstack/moonapi@0.20.0",
+  "moonbitstack/moonasgi@0.13.0",
   "moonbitstack/mooncat@0.21.3",
   "moonbitstack/moondb@0.3.3",
   "moonbitstack/moonhttp@0.16.2",

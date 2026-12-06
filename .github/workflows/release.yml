@@ -1,49 +1,19 @@
 name: Release
 
-# A version tag publishes one module to mooncakes under the moonbitstack account. Publishing is
+# A version tag publishes this module to mooncakes under the moonbitstack account. Publishing is
 # opt-in: the publish job runs only while the organization (or repository) variable
 # MOONCAKES_PUBLISH is 'true', so a tag with the switch off only runs the tests.
-#
-# moonapi holds two modules; the tag prefix names the one to publish (moonapi-v*,
-# moonapi-mcp-v*).
 on:
   push:
-    tags: ["moonapi-v*", "moonapi-mcp-v*"]
+    tags: ["v*"]
   workflow_dispatch:
-    inputs:
-      module:
-        description: module to publish
-        required: true
-        type: choice
-        options: [moonapi, moonapi-mcp]
 
 permissions:
   contents: read
 
 jobs:
-  resolve:
-    runs-on: ubuntu-26.04
-    outputs:
-      dir: ${{ steps.pick.outputs.dir }}
-    steps:
-      - id: pick
-        env:
-          MODULE: ${{ inputs.module }}
-        run: |
-          name="${MODULE:-${GITHUB_REF_NAME%-v*}}"
-          case "$name" in
-            moonapi) dir=. ;;
-            moonapi-mcp) dir=bridges/mcp ;;
-            *) echo "::error::unknown module $name"; exit 1 ;;
-          esac
-          echo "dir=$dir" >> "$GITHUB_OUTPUT"
-
   test:
-    needs: resolve
     runs-on: ubuntu-26.04
-    defaults:
-      run:
-        working-directory: ${{ needs.resolve.outputs.dir }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -61,13 +31,10 @@ jobs:
           moon test --target all
 
   publish:
-    needs: [resolve, test]
+    needs: test
     if: vars.MOONCAKES_PUBLISH == 'true'
     runs-on: ubuntu-26.04
     environment: mooncakes
-    defaults:
-      run:
-        working-directory: ${{ needs.resolve.outputs.dir }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -83,7 +50,7 @@ jobs:
           version="$(sed -n 's/^version = "\(.*\)"/\1/p' moon.mod)"
           grep -q '^name = "moonbitstack/' moon.mod || { echo "::error::moon.mod is not under moonbitstack"; exit 1; }
           if [ "$GITHUB_REF_TYPE" = tag ] && [ "${GITHUB_REF_NAME##*v}" != "$version" ]; then
-            echo "::error::tag $GITHUB_REF_NAME does not match moon.mod version $version"; exit 1;
+            echo "::error::tag $GITHUB_REF_NAME does not match moon.mod version $version"; exit 1
           fi
 
       - name: publish
@@ -93,10 +60,6 @@ jobs:
           if [ -z "$CREDENTIALS" ]; then echo "::error::MOONCAKES_CREDENTIALS is not available"; exit 1; fi
           trap 'rm -f ~/.moon/credentials.json' EXIT
           printf '%s' "$CREDENTIALS" > ~/.moon/credentials.json
-          if [ "$PWD" != "$GITHUB_WORKSPACE" ]; then
-            cp -r . "$RUNNER_TEMP/module"
-            cd "$RUNNER_TEMP/module"
-          fi
           moon update
           moon publish
 
@@ -117,7 +80,6 @@ jobs:
   # Its own job: the module is already out by now, so rerunning a failure here must not publish it again.
   skills:
     needs: publish
-    if: startsWith(github.ref_name, 'moonapi-v')
     runs-on: ubuntu-26.04
     environment: mooncakes
     steps:

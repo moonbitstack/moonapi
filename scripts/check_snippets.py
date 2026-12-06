@@ -27,7 +27,7 @@ FENCE = re.compile(r"(<!--\s*nocheck\s*-->[ \t]*\n)?```(mbt|moonbit)([^\n]*)\n(.
 TOP = re.compile(r"^(pub(\([a-z]+\))? |priv |fn |async fn |test |async test |struct |enum |suberror |impl |trait |typealias |type |extern |#[a-z])", re.M)
 CORE = {"array", "bench", "bigint", "buffer", "builtin", "bytes", "char", "cmp", "coverage", "deque", "double", "encoding", "env", "error", "float", "hashmap", "hashset", "immut", "int", "int16", "int64", "json", "list", "math", "option", "queue", "quickcheck", "random", "rational", "ref", "result", "set", "sorted_map", "sorted_set", "strconv", "string", "test", "tuple", "uint", "uint16", "uint64", "unit"}
 NESTED = {"utf8": "encoding/utf8", "utf16": "encoding/utf16"}
-EXTRA_ALIASES = {"moonapi-mcp": ["agent", "mcp"]}
+EXTRA_ALIASES = {"moonapi/agent": ["agent", "mcp"]}
 
 
 def module_info(mod_root):
