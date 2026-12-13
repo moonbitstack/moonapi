@@ -27,7 +27,7 @@
       <a href="#pkg-moonapi"><span class="at">@</span>moonapi<span class="cnt">215</span></a>
 <a href="#pkg-agent"><span class="at">@</span>agent<span class="cnt">4</span></a>
 <a href="#pkg-ctx"><span class="at">@</span>ctx<span class="cnt">33</span></a>
-<a href="#pkg-di"><span class="at">@</span>di<span class="cnt">5</span></a>
+<a href="#pkg-di"><span class="at">@</span>di<span class="cnt">14</span></a>
 <a href="#pkg-endpoint"><span class="at">@</span>endpoint<span class="cnt">24</span></a>
 <a href="#pkg-exceptions"><span class="at">@</span>exceptions<span class="cnt">2</span></a>
 <a href="#pkg-openapi"><span class="at">@</span>openapi<span class="cnt">34</span></a>
@@ -2196,6 +2196,14 @@
   <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>providers</td><td><code>Map[String, Provider[V]]</code></td></tr><tr><td class='pname'>overrides</td><td><code>Map[String, Provider[V]]</code></td></tr></tbody></table>
 </section>
 
+<section class="api-item" id="di-Container">
+  <span class="kind kind-using">re-export</span>
+  <pre class="sig"><code>pub using @moondi {type Container as TypedContainer}</code></pre>
+  <p class="doc">The provider registry: <code>key -&gt; Provider</code>, plus a separate <code>overrides</code> map that shadows it. Overrides are <code>app.dependency_overrides</code> — a test swaps a real dependency (a live DB session) for a fake without touching the routes. A registered override always wins over the base provider.</p>
+  
+  
+</section>
+
 <section class="api-item" id="di-Deps">
   <span class="kind kind-struct">struct</span>
   <pre class="sig"><code>pub struct Deps { open : () -&gt; DepsScope }</code></pre>
@@ -2212,6 +2220,38 @@
   <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>resolve</td><td><code>(String) -&gt; Bool</code></td></tr><tr><td class='pname'>close</td><td><code>(Error?) -&gt; Unit</code></td></tr></tbody></table>
 </section>
 
+<section class="api-item" id="di-Key">
+  <span class="kind kind-using">re-export</span>
+  <pre class="sig"><code>pub using @moondi {type Key}</code></pre>
+  
+  
+  
+</section>
+
+<section class="api-item" id="di-Lifetime">
+  <span class="kind kind-using">re-export</span>
+  <pre class="sig"><code>pub using @moondi {type Lifetime}</code></pre>
+  
+  
+  
+</section>
+
+<section class="api-item" id="di-MapKey">
+  <span class="kind kind-using">re-export</span>
+  <pre class="sig"><code>pub using @moondi {type MapKey}</code></pre>
+  
+  
+  
+</section>
+
+<section class="api-item" id="di-Module">
+  <span class="kind kind-using">re-export</span>
+  <pre class="sig"><code>pub using @moondi {type Module}</code></pre>
+  
+  
+  
+</section>
+
 <section class="api-item" id="di-Provider">
   <span class="kind kind-struct">struct</span>
   <pre class="sig"><code>pub(all) struct Provider[V] { factory : (Scope[V]) -&gt; V teardown : (V, Error?) -&gt; Unit }</code></pre>
@@ -2220,12 +2260,45 @@
   <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>factory</td><td><code>(Scope[V]) -&gt; V</code></td></tr><tr><td class='pname'>teardown</td><td><code>(V, Error?) -&gt; Unit</code></td></tr></tbody></table>
 </section>
 
+<section class="api-item" id="di-Qualifier">
+  <span class="kind kind-using">re-export</span>
+  <pre class="sig"><code>pub using @moondi {type Qualifier}</code></pre>
+  
+  
+  
+</section>
+
 <section class="api-item" id="di-Scope">
   <span class="kind kind-struct">struct</span>
   <pre class="sig"><code>pub struct Scope[V] { container : Container[V] cache : Map[String, V] building : Map[String, Bool] teardowns : Array[(Error?) -&gt; Unit] }</code></pre>
   <p class="doc">A request-scoped resolution scope. Each dependency is built at most once and its value cached for the life of the scope ( per-request dependency cache), and each built value&#x27;s teardown is recorded to run — in reverse registration order (LIFO) — when the scope closes. Open one per request, resolve dependencies through it, then <code>close</code> it (or use <code>Container::run</code>).</p>
   
   <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>container</td><td><code>Container[V]</code></td></tr><tr><td class='pname'>cache</td><td><code>Map[String, V]</code></td></tr><tr><td class='pname'>building</td><td><code>Map[String, Bool]</code></td></tr><tr><td class='pname'>teardowns</td><td><code>Array[(Error?) -&gt; Unit]</code></td></tr></tbody></table>
+</section>
+
+<section class="api-item" id="di-Scope">
+  <span class="kind kind-using">re-export</span>
+  <pre class="sig"><code>pub using @moondi {type Scope as TypedScope}</code></pre>
+  <p class="doc">A request-scoped resolution scope. Each dependency is built at most once and its value cached for the life of the scope ( per-request dependency cache), and each built value&#x27;s teardown is recorded to run — in reverse registration order (LIFO) — when the scope closes. Open one per request, resolve dependencies through it, then <code>close</code> it (or use <code>Container::run</code>).</p>
+  
+  
+</section>
+
+<section class="api-item" id="di-SetKey">
+  <span class="kind kind-using">re-export</span>
+  <pre class="sig"><code>pub using @moondi {type SetKey}</code></pre>
+  
+  
+  
+</section>
+<h3 class="grp">Functions</h3>
+
+<section class="api-item" id="di-di_module">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn di_module() -&gt; @moondi.Module</code></pre>
+  
+  <p class="returns">Returns <code>@moondi.Module</code></p>
+  
 </section>
 </section>
 <section class="pkg-section" id="pkg-endpoint"><h2><span class="at">@</span>endpoint</h2><p class="pkg-desc">Typed request parameters and response specifications that describe and validate a route.</p>
