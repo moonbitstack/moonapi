@@ -30,6 +30,7 @@
 <a href="#pkg-di"><span class="at">@</span>di<span class="cnt">14</span></a>
 <a href="#pkg-endpoint"><span class="at">@</span>endpoint<span class="cnt">24</span></a>
 <a href="#pkg-exceptions"><span class="at">@</span>exceptions<span class="cnt">2</span></a>
+<a href="#pkg-laws"><span class="at">@</span>laws<span class="cnt">3</span></a>
 <a href="#pkg-openapi"><span class="at">@</span>openapi<span class="cnt">34</span></a>
 <a href="#pkg-route"><span class="at">@</span>route<span class="cnt">59</span></a>
 <a href="#pkg-schema"><span class="at">@</span>schema<span class="cnt">52</span></a>
@@ -2519,6 +2520,33 @@
   <pre class="sig"><code>pub fn http_error(Int32, String, headers? : Array[(String, String)]) -&gt; HttpException</code></pre>
   <p class="doc">Build an <code>HttpException</code> with a string <code>detail</code> — the common case — and optional extra <code>headers</code>. <code>raise http_error(404, &quot;Item not found&quot;)</code> reads like <code>raise HTTPException(404, &quot;Item not found&quot;)</code>.</p>
   <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>String</code></td><td class=''>required</td></tr><tr><td class='pname opt'>headers</td><td><code>Array[(String, String)]</code></td><td class='opt'>optional</td></tr></tbody></table><p class="returns">Returns <code>HttpException</code></p>
+  
+</section>
+</section>
+<section class="pkg-section" id="pkg-laws"><h2><span class="at">@</span>laws</h2><p class="pkg-desc">Package <code>moonbitstack/moonapi/laws</code>.</p>
+<h3 class="grp">Functions</h3>
+
+<section class="api-item" id="laws-clamp_route_depth">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn clamp_route_depth(Int32) -&gt; Int32</code></pre>
+  
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Int32</code></p>
+  
+</section>
+
+<section class="api-item" id="laws-refill_tokens">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn refill_tokens(Int32, Int32, Int32) -&gt; Int32</code></pre>
+  
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Int32</code></p>
+  
+</section>
+
+<section class="api-item" id="laws-route_priority">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn route_priority(Int32, Int32) -&gt; Int32</code></pre>
+  
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Int32</code></p>
   
 </section>
 </section>

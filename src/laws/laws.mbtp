@@ -1,0 +1,3 @@
+predicate valid_token_bucket(tokens : Int, capacity : Int) {
+  capacity >= 1 && tokens >= 0 && tokens <= capacity
+}

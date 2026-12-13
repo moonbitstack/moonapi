@@ -107,3 +107,8 @@ documentation pages are.
   becomes an ASGI application — a route of your own at `/docs` wins over them.
 - The MCP tools call the routes in-process, so they answer exactly what a client
   answers, and they appear only for operations the document lists.
+
+
+## Formal invariants & testing
+
+`moonbitstack/moonapi/laws` verifies token-bucket refill bounds (`refill_tokens`), route priority ordering (`route_priority`), and route depth clamping (`clamp_route_depth`) with `moon prove src/laws`. Wire typed services with `@moondi` (`src/examples/31-typed-di`) and test endpoints with `@moontest`.
