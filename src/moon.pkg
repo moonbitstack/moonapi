@@ -32,6 +32,10 @@ import {
   "moonbitstack/moonhttp/sse",
 } for "wbtest"
 
+import {
+  "moonbitstack/moontest",
+} for "test"
+
 warnings = "-unused_package"
 
 options(

@@ -439,6 +439,10 @@ each request to a real application and shows the answer it gives, so the 404,
 the 405 and the trailing-slash redirect on that page are the ones a server
 answers.
 
+## Conformance
+
+`moonapi` targets OpenAPI 3.0.3 / 3.1.0, JSON Schema Draft 2020-12, RFC 9110 HTTP semantics, and the MoonBit ASGI specification, verified cross-target (`wasm`, `wasm-gc`, `js`, `native`) with `moontest`.
+
 ## License
 
 Apache-2.0.

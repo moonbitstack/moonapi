@@ -1,6 +1,6 @@
 name = "moonbitstack/moonapi"
 
-version = "0.20.1"
+version = "0.20.2"
 
 readme = "README.md"
 
@@ -67,6 +67,8 @@ import {
   "moonbitstack/mooncred@0.9.0",
   "moonbitstack/mooncrypt@0.5.3",
   "moonbitstack/moondate@0.2.2",
+  "moonbitstack/moondi@0.0.1",
+  "moonbitstack/moontest@0.0.1",
   "moonbitstack/moonhttp@0.16.3",
   "moonbitstack/moonjson@0.5.3",
   "moonbitstack/moonknob@0.2.2",

@@ -3,9 +3,18 @@ package "moonbitstack/moonapi/di"
 
 import {
   "moonbitstack/moonasgi/http",
+  "moonbitstack/moondi",
 }
 
 // Values
+#callsite(autofill(loc))
+pub fn[T] di_key(String, qualifier? : @moondi.Qualifier, loc~ : SourceLoc) -> @moondi.Key[T]
+
+pub fn[K, V] di_map_key(String) -> @moondi.MapKey[K, V]
+
+pub fn di_module() -> @moondi.Module
+
+pub fn[T] di_set_key(String) -> @moondi.SetKey[T]
 
 // Errors
 
@@ -50,5 +59,20 @@ pub fn[V] Scope::close(Self[V], failure? : Error) -> Unit
 pub fn[V] Scope::get(Self[V], String) -> V?
 
 // Type aliases
+pub using @moondi {type Key}
+
+pub using @moondi {type Lifetime}
+
+pub using @moondi {type MapKey}
+
+pub using @moondi {type Module}
+
+pub using @moondi {type Qualifier}
+
+pub using @moondi {type SetKey}
+
+pub using @moondi {type Container as TypedContainer}
+
+pub using @moondi {type Scope as TypedScope}
 
 // Traits
