@@ -1,0 +1,18 @@
+import {
+  "moonbitlang/async",
+  "moonbitstack/moonapi",
+  "moonbitstack/moonapi/templates",
+  "moonbitstack/moonpug/spec" @pug_spec,
+  "moonbitlang/core/encoding/utf8",
+}
+
+pkgtype(kind: "executable")
+
+warnings = "-29"
+
+options(
+  targets: {
+    "main.mbt": [ "native", "wasm", "js" ],
+    "elsewhere.mbt": [ "wasm-gc" ],
+  },
+)
