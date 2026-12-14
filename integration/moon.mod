@@ -15,15 +15,15 @@ description = "A full service, and one description of a task driving moonapi's v
 import {
   "moonbitlang/async@0.22.11",
   "moonbitstack/moonapi@0.20.0",
-  "moonbitstack/moonasgi@0.13.0",
-  "moonbitstack/mooncat@0.21.3",
-  "moonbitstack/moondb@0.3.3",
-  "moonbitstack/moonhttp@0.16.2",
-  "moonbitstack/moonjson@0.5.2",
-  "moonbitstack/moonmcp@0.2.4",
-  "moonbitstack/moonmodel@0.2.2",
-  "moonbitstack/moonorm@0.12.2",
-  "moonbitstack/moonsqlite@0.4.3",
+  "moonbitstack/moonasgi@0.13.3",
+  "moonbitstack/mooncat@0.21.7",
+  "moonbitstack/moondb@0.4.2",
+  "moonbitstack/moonhttp@0.16.3",
+  "moonbitstack/moonjson@0.5.3",
+  "moonbitstack/moonmcp@0.2.7",
+  "moonbitstack/moonmodel@0.2.3",
+  "moonbitstack/moonorm@0.12.5",
+  "moonbitstack/moonsqlite@0.4.4",
 }
 
 source = "src"

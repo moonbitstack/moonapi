@@ -81,13 +81,6 @@ jobs:
         if: runner.os == 'Linux'
         run: python3 scripts/gen_guide.py --check
 
-      - name: the OpenAPI documents pass the official validator
-        if: runner.os == 'Linux'
-        run: |
-          python3 -m venv "$RUNNER_TEMP/oas"
-          "$RUNNER_TEMP/oas/bin/pip" install --quiet openapi-spec-validator
-          "$RUNNER_TEMP/oas/bin/python" scripts/check_openapi.py
-
       - name: annotated example runs
         run: moon run src/examples/27-annotations | grep -q "PURGE /cache -> 200 purged"
 
@@ -131,22 +124,42 @@ jobs:
         if: runner.os == 'Linux'
         run: python3 scripts/check_snippets.py
 
-      # The routing rules this framework follows are the ones two mature
-      # implementations follow: the same routes, the same requests, the same
-      # answers, compared rather than asserted.
+  conformance:
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: openssl headers (ubuntu)
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev
+
+      - name: install moon (unix)
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+
+      - name: post install
+        run: |
+          moon version --all
+          moon update
+
+      - name: the OpenAPI documents pass the official validator
+        run: |
+          python3 -m venv "$RUNNER_TEMP/oas"
+          "$RUNNER_TEMP/oas/bin/pip" install --quiet openapi-spec-validator
+          "$RUNNER_TEMP/oas/bin/python" scripts/check_openapi.py
+
       - name: the answers match two mature implementations
-        if: runner.os == 'Linux'
         run: |
           python3 -m venv "$RUNNER_TEMP/peers"
           "$RUNNER_TEMP/peers/bin/pip" install --quiet fastapi httpx
           (cd integration && moon run src/differential --target native) > "$RUNNER_TEMP/ours.jsonl"
           "$RUNNER_TEMP/peers/bin/python" scripts/diff_http_semantics.py "$RUNNER_TEMP/ours.jsonl"
 
-      # And other people's software reads what a served application says: the
-      # HTTP client in Python's standard library, its WebSocket client, and the
-      # reference MCP client, over real sockets.
       - name: a served application talks to other clients
-        if: runner.os == 'Linux'
         run: |
           python3 -m venv "$RUNNER_TEMP/live"
           "$RUNNER_TEMP/live/bin/pip" install --quiet websockets mcp
