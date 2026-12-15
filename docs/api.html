@@ -26,7 +26,7 @@
     <div class="side-nav">
       <a href="#pkg-moonapi"><span class="at">@</span>moonapi<span class="cnt">222</span></a>
 <a href="#pkg-agent"><span class="at">@</span>agent<span class="cnt">4</span></a>
-<a href="#pkg-ctx"><span class="at">@</span>ctx<span class="cnt">33</span></a>
+<a href="#pkg-ctx"><span class="at">@</span>ctx<span class="cnt">36</span></a>
 <a href="#pkg-di"><span class="at">@</span>di<span class="cnt">15</span></a>
 <a href="#pkg-endpoint"><span class="at">@</span>endpoint<span class="cnt">24</span></a>
 <a href="#pkg-exceptions"><span class="at">@</span>exceptions<span class="cnt">2</span></a>
@@ -1944,10 +1944,10 @@
 
 <section class="api-item" id="ctx-Context">
   <span class="kind kind-struct">struct</span>
-  <pre class="sig"><code>pub(all) struct Context { request : @http.Request params : Map[String, String] scope : @spec.HttpScope background : BackgroundTasks }</code></pre>
+  <pre class="sig"><code>pub(all) struct Context { request : @http.Request params : Map[String, String] scope : @moonbitstack/moonasgi/spec.HttpScope background : BackgroundTasks }</code></pre>
   <p class="doc">The per-request context handed to a handler: the request with its body read, the path parameters the matched route extracted (its <code>{name}</code> pieces), the ASGI scope it arrived on (<code>root_path</code>, the peer, the lifespan <code>state</code>, the extensions), and the request&#x27;s background tasks.</p>
   
-  <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>request</td><td><code>@http.Request</code></td></tr><tr><td class='pname'>params</td><td><code>Map[String, String]</code></td></tr><tr><td class='pname'>scope</td><td><code>@spec.HttpScope</code></td></tr><tr><td class='pname'>background</td><td><code>BackgroundTasks</code></td></tr></tbody></table>
+  <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>request</td><td><code>@http.Request</code></td></tr><tr><td class='pname'>params</td><td><code>Map[String, String]</code></td></tr><tr><td class='pname'>scope</td><td><code>@moonbitstack/moonasgi/spec.HttpScope</code></td></tr><tr><td class='pname'>background</td><td><code>BackgroundTasks</code></td></tr></tbody></table>
 </section>
 
 <section class="api-item" id="ctx-Form">
@@ -2040,6 +2040,14 @@
   
 </section>
 <h3 class="grp">Methods on <code>Context</code></h3>
+
+<section class="api-item" id="ctx-Context-accept_language">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Context::accept_language(Self) -&gt; String</code></pre>
+  <p class="doc">Returns the raw <code>Accept-Language</code> header value from the incoming request, or <code>&quot;&quot;</code> when absent.</p>
+  <p class="returns">Returns <code>String</code></p>
+  
+</section>
 
 <section class="api-item" id="ctx-Context-api_key_cookie">
   <span class="kind kind-fn">function</span>
@@ -2144,11 +2152,27 @@
   
 </section>
 
+<section class="api-item" id="ctx-Context-localize">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Context::localize(Self, &amp;@moonbitstack/mooni18n/spec.Catalog, ArrayView[@moonbitstack/mooni18n/spec.Locale], @moonbitstack/mooni18n/spec.Locale, String, args? : Map[String, String], count? : Int32?) -&gt; String</code></pre>
+  <p class="doc">Negotiates the request locale and formats <code>key</code> from <code>catalog</code> (falling back to <code>fallback</code> then <code>key</code>) with <code>@mooni18n.format_icu</code>.</p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>&amp;@moonbitstack/mooni18n/spec.Catalog</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>ArrayView[@moonbitstack/mooni18n/spec.Locale]</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>@moonbitstack/mooni18n/spec.Locale</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>String</code></td><td class=''>required</td></tr><tr><td class='pname opt'>args</td><td><code>Map[String, String]</code></td><td class='opt'>optional</td></tr><tr><td class='pname opt'>count</td><td><code>Int32?</code></td><td class='opt'>optional</td></tr></tbody></table><p class="returns">Returns <code>String</code></p>
+  
+</section>
+
+<section class="api-item" id="ctx-Context-negotiate_locale">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Context::negotiate_locale(Self, ArrayView[@moonbitstack/mooni18n/spec.Locale], @moonbitstack/mooni18n/spec.Locale) -&gt; @moonbitstack/mooni18n/spec.Locale</code></pre>
+  <p class="doc">Negotiates the best matching <code>@mooni18n.Locale</code> from the request&#x27;s <code>Accept-Language</code> header against <code>supported</code>, falling back to <code>fallback</code>.</p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>ArrayView[@moonbitstack/mooni18n/spec.Locale]</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>@moonbitstack/mooni18n/spec.Locale</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>@moonbitstack/mooni18n/spec.Locale</code></p>
+  
+</section>
+
 <section class="api-item" id="ctx-Context-new">
   <span class="kind kind-fn">function</span>
-  <pre class="sig"><code>pub fn Context::new(@http.Request, params? : Map[String, String], scope? : @spec.HttpScope, background? : BackgroundTasks) -&gt; Self</code></pre>
+  <pre class="sig"><code>pub fn Context::new(@http.Request, params? : Map[String, String], scope? : @moonbitstack/moonasgi/spec.HttpScope, background? : BackgroundTasks) -&gt; Self</code></pre>
   <p class="doc">A context for <code>request</code>. The scope defaults to the one a server would build for the request alone, which is what a test or a hand-built context needs.</p>
-  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>@http.Request</code></td><td class=''>required</td></tr><tr><td class='pname opt'>params</td><td><code>Map[String, String]</code></td><td class='opt'>optional</td></tr><tr><td class='pname opt'>scope</td><td><code>@spec.HttpScope</code></td><td class='opt'>optional</td></tr><tr><td class='pname opt'>background</td><td><code>BackgroundTasks</code></td><td class='opt'>optional</td></tr></tbody></table><p class="returns">Returns <code>Self</code></p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>@http.Request</code></td><td class=''>required</td></tr><tr><td class='pname opt'>params</td><td><code>Map[String, String]</code></td><td class='opt'>optional</td></tr><tr><td class='pname opt'>scope</td><td><code>@moonbitstack/moonasgi/spec.HttpScope</code></td><td class='opt'>optional</td></tr><tr><td class='pname opt'>background</td><td><code>BackgroundTasks</code></td><td class='opt'>optional</td></tr></tbody></table><p class="returns">Returns <code>Self</code></p>
   
 </section>
 

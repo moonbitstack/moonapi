@@ -14,6 +14,7 @@ import {
   "moonbitstack/moonhttp/range",
   "moonbitstack/moonhttp/cookie",
   "moonbitstack/moondate",
+  "moonbitstack/mooni18n",
   "moonbitlang/core/json",
   "moonbitlang/core/encoding/utf8",
 }

@@ -5,7 +5,6 @@ import {
   "moonbitlang/core/json",
   "moonbitstack/moonapi/schema",
   "moonbitstack/moonasgi/http",
-  "moonbitstack/moonasgi/spec",
   "moonbitstack/moondate",
   "moonbitstack/moonhttp/conditional",
   "moonbitstack/moonmime",
@@ -31,9 +30,10 @@ pub async fn BackgroundTasks::run(Self) -> Unit
 pub(all) struct Context {
   request : @http.Request
   params : Map[String, String]
-  scope : @spec.HttpScope
+  scope : @moonbitstack/moonasgi/spec.HttpScope
   background : BackgroundTasks
 }
+pub fn Context::accept_language(Self) -> String
 pub fn Context::api_key_cookie(Self, String) -> String?
 pub fn Context::api_key_header(Self, String) -> String?
 pub fn Context::api_key_query(Self, String) -> String?
@@ -47,7 +47,9 @@ pub fn Context::form(Self, limits? : @moonmime.Limits) -> @moonmime.Form?
 pub fn Context::http_basic(Self) -> HttpBasicCredentials?
 pub fn Context::json_field(Self, String) -> @json.Json?
 pub fn Context::last_event_id(Self) -> String?
-pub fn Context::new(@http.Request, params? : Map[String, String], scope? : @spec.HttpScope, background? : BackgroundTasks) -> Self
+pub fn Context::localize(Self, &@moonbitstack/mooni18n/spec.Catalog, ArrayView[@moonbitstack/mooni18n/spec.Locale], @moonbitstack/mooni18n/spec.Locale, String, args? : Map[String, String], count? : Int32?) -> String
+pub fn Context::negotiate_locale(Self, ArrayView[@moonbitstack/mooni18n/spec.Locale], @moonbitstack/mooni18n/spec.Locale) -> @moonbitstack/mooni18n/spec.Locale
+pub fn Context::new(@http.Request, params? : Map[String, String], scope? : @moonbitstack/moonasgi/spec.HttpScope, background? : BackgroundTasks) -> Self
 pub fn Context::oauth2_password_form(Self) -> OAuth2PasswordRequestForm?
 pub fn Context::param(Self, String) -> String?
 pub fn Context::query(Self, String, limits? : @moonurl.Limits) -> String?
