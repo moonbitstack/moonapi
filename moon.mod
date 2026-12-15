@@ -71,6 +71,7 @@ import {
   "moonbitstack/moontest@0.0.4",
   "moonbitstack/moonhttp@0.16.3",
   "moonbitstack/moonjson@0.5.3",
+  "moonbitstack/moonkart@0.2.3",
   "moonbitstack/moonknob@0.2.2",
   "moonbitstack/moonmcp@0.2.8",
   "moonbitstack/moonmime@0.3.2",

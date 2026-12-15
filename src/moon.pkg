@@ -21,6 +21,8 @@ import {
   "moonbitstack/moonasgi/testing",
   "moonbitstack/moonhttp/method",
   "moonbitstack/moonjson",
+  "moonbitstack/moonkart",
+  "moonbitstack/moonkart/concurrent",
   "moonbitlang/async",
   "moonbitlang/async/cond_var",
   "moonbitlang/core/encoding/utf8",
@@ -41,6 +43,7 @@ warnings = "-unused_package"
 options(
   targets: {
     "app_wbtest.mbt": [ "native", "wasm", "js" ],
+    "cache_wbtest.mbt": [ "native", "wasm", "js" ],
     "dispatch_wbtest.mbt": [ "native", "wasm", "js" ],
     "docs_wbtest.mbt": [ "native", "wasm", "js" ],
     "fixture_wbtest.mbt": [ "native", "wasm", "js" ],

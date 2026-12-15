@@ -4,6 +4,8 @@ package "moonbitstack/moonapi/di"
 import {
   "moonbitstack/moonasgi/http",
   "moonbitstack/moondi",
+  "moonbitstack/moonkart",
+  "moonbitstack/moonkart/concurrent",
 }
 
 // Values
@@ -19,6 +21,16 @@ pub fn[T] di_set_key(String) -> @moondi.SetKey[T]
 // Errors
 
 // Types and methods
+pub struct CachedResolver[V] {
+  cache : @concurrent.AsyncCache[String, V]
+}
+pub fn[V] CachedResolver::invalidate(Self[V], String) -> Bool
+pub fn[V] CachedResolver::invalidate_all(Self[V]) -> Unit
+pub fn[V] CachedResolver::new(cap? : Int64, ttl_ms? : Int64, clock? : () -> Int64) -> Self[V]
+pub async fn[V] CachedResolver::resolve(Self[V], String, async () -> V) -> V
+pub fn[V] CachedResolver::size(Self[V]) -> Int64
+pub fn[V] CachedResolver::stats(Self[V]) -> @moonkart.CacheStats
+
 pub(all) struct Container[V] {
   providers : Map[String, Provider[V]]
   overrides : Map[String, Provider[V]]

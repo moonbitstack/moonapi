@@ -2,8 +2,17 @@
 import {
   "moonbitstack/moonasgi",
   "moonbitstack/moondi",
+  "moonbitstack/moonkart",
+  "moonbitstack/moonkart/concurrent",
 }
 
 import {
   "moonbitstack/moonapi/status",
+  "moonbitlang/async",
 } for "wbtest"
+
+warnings = "-unused_package"
+
+options(
+  targets: { "cache_wbtest.mbt": [ "native", "wasm", "js" ] },
+)

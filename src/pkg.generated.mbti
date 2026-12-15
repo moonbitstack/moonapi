@@ -20,6 +20,8 @@ import {
   "moonbitstack/moondate",
   "moonbitstack/moonhttp/cookie",
   "moonbitstack/moonhttp/method",
+  "moonbitstack/moonkart",
+  "moonbitstack/moonkart/concurrent",
   "moonbitstack/moonknob",
   "moonbitstack/moonurl",
 }
@@ -331,6 +333,17 @@ pub(all) struct Docs {
 }
 
 type Mount
+
+pub struct ResponseCache {
+  cache : @concurrent.AsyncCache[String, @http.Response]
+  key_of : (@ctx.Context) -> String
+}
+pub fn ResponseCache::hoop(Self) -> async (@ctx.Context, async (@ctx.Context) -> @route.Reply) -> @route.Reply
+pub fn ResponseCache::invalidate(Self, String) -> Bool
+pub fn ResponseCache::invalidate_all(Self) -> Unit
+pub fn ResponseCache::new(cap? : Int64, ttl_ms? : Int64, clock? : () -> Int64, key_of? : (@ctx.Context) -> String) -> Self
+pub fn ResponseCache::size(Self) -> Int64
+pub fn ResponseCache::stats(Self) -> @moonkart.CacheStats
 
 pub(all) enum RouteMatch {
   Reached(@route.Route, Map[String, String])
