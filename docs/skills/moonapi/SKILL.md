@@ -109,6 +109,32 @@ documentation pages are.
   answers, and they appear only for operations the document lists.
 
 
+## Caching dependencies and responses
+
+Use `@di.CachedResolver` to cache async dependency lookups with LRU capacity,
+TTL expiry, and single-flight coalescing, and `ResponseCache::hoop()` as a
+route hoop to cache `2xx` `GET` responses:
+
+```moonbit
+async test {
+  let resolver : @di.CachedResolver[String] = @di.CachedResolver::new(cap=16L, ttl_ms=5000L)
+  let val = resolver.resolve("cfg", fn() { "loaded" })
+  assert_eq(val, "loaded")
+
+  let rc = @moonapi.ResponseCache::new(cap=16L, ttl_ms=5000L)
+  let app = @moonapi.App::new()
+  app.get("/cached", _ctx => @moonapi.text(200, "ok"), hoops=[rc.hoop()])
+  let reply = app.handle({
+    http_method: "GET",
+    path: "/cached",
+    query_string: b"",
+    headers: [],
+    body: b"",
+  })
+  assert_eq(reply.status, 200)
+}
+```
+
 ## Formal invariants & testing
 
 `moonbitstack/moonapi/laws` verifies token-bucket refill bounds (`refill_tokens`), route priority ordering (`route_priority`), and route depth clamping (`clamp_route_depth`) with `moon prove src/laws`. Wire typed services with `@moondi` (`src/examples/31-typed-di`) and test endpoints with `@moontest`.

@@ -308,6 +308,9 @@ numbered example has a runnable `main` package that isolates one feature:
 | `27-annotations` | registering routes from annotated functions |
 | `28-templates` | rendering HTML templates |
 | `29-agents` | the MCP service and the skill |
+| `31-typed-di` | typed dependency injection with `@moondi` |
+| `32-custom-template-engine` | plugging a custom template engine into `@templates` |
+| `33-cache-and-di` | `@di.CachedResolver` and `ResponseCache::hoop` |
 | [`ecosystem`](integration/) | one description driving validation, the document, the table and the rows |
 
 Run any of them with, for example:
