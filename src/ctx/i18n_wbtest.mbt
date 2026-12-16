@@ -42,7 +42,7 @@ test "Context negotiates Accept-Language and localizes pluralized messages" {
     "未找到资源 42",
   )
   assert_eq(
-    ctx_zh.localize(cat, [en, zh], en, "errors", count=Some(3)),
+    ctx_zh.localize(cat, [en, zh], en, "errors", count=3),
     "3 个错误",
   )
   assert_eq(ctx_zh.localize(cat, [en, zh], en, "en_only"), "Default English")
@@ -50,8 +50,5 @@ test "Context negotiates Accept-Language and localizes pluralized messages" {
 
   let ctx_none = Context::new(mkreq_full("GET", "/"), params=Map([]))
   assert_eq(ctx_none.negotiate_locale([en, zh], en).to_tag(), "en-US")
-  assert_eq(
-    ctx_none.localize(cat, [en, zh], en, "errors", count=Some(1)),
-    "1 error",
-  )
+  assert_eq(ctx_none.localize(cat, [en, zh], en, "errors", count=1), "1 error")
 }

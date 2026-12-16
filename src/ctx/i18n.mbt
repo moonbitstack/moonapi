@@ -68,7 +68,7 @@ pub fn Context::localize(
   fallback : @mooni18n.Locale,
   key : String,
   args~ : Map[String, String] = Map([]),
-  count~ : Int32? = None,
+  count? : Int32,
 ) -> String {
   let loc = self.negotiate_locale(supported, fallback)
   let tpl = lookup_ctx_msg(catalog, loc, fallback, key, count)
@@ -80,5 +80,5 @@ pub fn Context::localize(
     Some(n) => if !merged.contains("count") { merged["count"] = n.to_string() }
     None => ()
   }
-  @mooni18n.format_icu(loc, tpl, merged, count~)
+  @mooni18n.format_icu(loc, tpl, merged, count?)
 }
