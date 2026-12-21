@@ -11,15 +11,38 @@
 pub let query_limits : @moonurl.Limits = { pairs: 1000, size: 1 << 16, }
 
 ///|
-/// Parse a base-10 integer, `None` if `s` is not a well-formed integer literal
+/// Raised when a schema validation helper refuses malformed input.
+#derive(Eq, Debug)
+pub(all) suberror Refused {
+  Refused(String)
+}
+
+///|
+pub impl Show for Refused with fn output(self, logger) {
+  match self {
+    Refused(msg) => logger.write_string("Refused(" + msg + ")")
+  }
+}
+
+///|
+pub extend Refused with Show::{to_string, output}
+
+///|
+pub extend Refused with Debug::{to_repr}
+
+///|
+pub extend Refused with Eq::{not_equal, equal}
+
+///|
+/// Parse a base-10 integer; raises `Refused` if `s` is not a well-formed integer literal
 /// (optional leading `+`/`-`, then one or more ASCII digits, nothing else).
 ///
 /// Not core's `@strconv.parse_int`: that one also takes `0x` prefixes and
 /// underscores, which a query or path parameter must not quietly accept.
-pub fn parse_int(s : String) -> Int32? {
+pub fn parse_int(s : String) -> Int32 raise Refused {
   let n = s.length()
   if n == 0 {
-    return None
+    raise Refused("empty integer")
   }
   let mut i = 0
   let mut neg = false
@@ -31,18 +54,22 @@ pub fn parse_int(s : String) -> Int32? {
     i = 1
   }
   if i >= n {
-    return None
+    raise Refused("missing integer digits")
   }
   let mut acc = 0
   while i < n {
     let c = s[i].to_int()
     if c < 0x30 || c > 0x39 {
-      return None
+      raise Refused("invalid digit in integer")
     }
     acc = acc * 10 + (c - 0x30)
     i = i + 1
   }
-  Some(if neg { -acc } else { acc })
+  if neg {
+    -acc
+  } else {
+    acc
+  }
 }
 
 ///|

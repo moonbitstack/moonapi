@@ -176,7 +176,9 @@ fn demo_app() -> App {
       } else {
         let id = ctx.param("id").unwrap()
         let user : User = {
-          id: @schema.parse_int(id).unwrap_or(0),
+          id: @schema.parse_int(id) catch {
+            _ => 0
+          },
           name: "demo",
           address: { city: "Springfield", zip: "12345", },
           tags: ["a", "b"],

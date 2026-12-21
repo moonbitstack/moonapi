@@ -209,7 +209,7 @@ pub fn json(Int32, @json.Json) -> @http.Response
 
 pub fn json_model(Int32, @schema.Schema, @json.Json) -> @http.Response
 
-pub fn parse_basic_auth(String) -> @ctx.HttpBasicCredentials?
+pub fn parse_basic_auth(String) -> @ctx.HttpBasicCredentials raise @ctx.Refused
 
 pub fn path(String, async (@ctx.Context) -> @http.Response, methods? : Array[@method.Method], name? : String) -> (@route.Router) -> Unit
 

@@ -1,6 +1,6 @@
 name = "moonbitstack/moonapi"
 
-version = "0.21.1"
+version = "0.22.0"
 
 readme = "README.md"
 
@@ -61,25 +61,25 @@ description = "A typed web framework for MoonBit."
 import {
   "moonbitlang/async@0.22.11",
   "moonbitlang/parser@0.4.9",
-  "moonbitstack/moonasgi@0.14.1",
+  "moonbitstack/moonasgi@0.14.2",
   "moonbitstack/moonast@0.3.3",
-  "moonbitstack/moonbase@0.5.3",
-  "moonbitstack/mooncred@0.9.2",
-  "moonbitstack/mooncrypt@0.5.4",
+  "moonbitstack/moonbase@0.6.0",
+  "moonbitstack/mooncred@0.9.3",
+  "moonbitstack/mooncrypt@0.5.5",
   "moonbitstack/moondate@0.2.3",
-  "moonbitstack/moondi@0.1.0",
-  "moonbitstack/moontest@0.1.1",
-  "moonbitstack/moonhttp@0.16.4",
-  "moonbitstack/moonjson@0.5.3",
-  "moonbitstack/moonkart@0.2.6",
-  "moonbitstack/moonknob@0.2.2",
-  "moonbitstack/moonmcp@0.2.10",
-  "moonbitstack/moonmime@0.3.3",
-  "moonbitstack/moonmodel@0.2.5",
-  "moonbitstack/moonpug@0.4.1",
+  "moonbitstack/moondi@0.1.1",
+  "moonbitstack/moontest@0.1.3",
+  "moonbitstack/moonhttp@0.17.0",
+  "moonbitstack/moonjson@0.5.5",
+  "moonbitstack/moonkart@0.2.8",
+  "moonbitstack/moonknob@0.3.1",
+  "moonbitstack/moonmcp@0.3.0",
+  "moonbitstack/moonmime@0.3.4",
+  "moonbitstack/moonmodel@0.2.6",
+  "moonbitstack/moonpug@0.4.3",
   "moonbitstack/moonregex@0.2.2",
-  "moonbitstack/moonschema@0.3.3",
-  "moonbitstack/moonurl@0.3.4",
-  "moonbitstack/moonzip@0.5.2",
-  "moonbitstack/mooni18n@0.1.0",
+  "moonbitstack/moonschema@0.3.4",
+  "moonbitstack/moonurl@0.3.5",
+  "moonbitstack/moonzip@0.6.0",
+  "moonbitstack/mooni18n@0.1.1",
 }

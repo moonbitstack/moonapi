@@ -65,9 +65,8 @@ fn validate_scalar_str(
 ) -> Unit {
   match schema {
     SInt =>
-      match @schema.parse_int(v) {
-        Some(_) => ()
-        None =>
+      ignore(@schema.parse_int(v)) catch {
+        _ =>
           errs.push(
             @schema.ValidationError::type_error(
               loc, "int_parsing", "Input should be a valid integer, unable to parse string as an integer",
@@ -122,11 +121,7 @@ fn validate_scalar_str(
 /// and simply fails membership, as any non-member does.
 fn scalar_json(base : @schema.Schema, v : String) -> Json {
   match base {
-    SInt =>
-      match @schema.parse_int(v) {
-        Some(n) => Json(n)
-        None => Json(v)
-      }
+    SInt => Json(@schema.parse_int(v)) catch { _ => Json(v) }
     SFloat =>
       match @schema.parse_float(v) {
         Some(n) => Json(n)

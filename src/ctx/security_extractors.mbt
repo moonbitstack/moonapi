@@ -24,31 +24,59 @@ fn first_colon(s : String) -> Int32 {
 }
 
 ///|
-/// Parse an HTTP Basic `Authorization` header value into credentials (← FastAPI's `HTTPBasic`),
-/// or `None`. Matches the `Basic` scheme case-insensitively (RFC 7617), base64-decodes the rest, and
+/// Raised when an HTTP Basic `Authorization` header is malformed.
+#derive(Eq, Debug)
+pub(all) suberror Refused {
+  Refused(String)
+}
+
+///|
+pub impl Show for Refused with fn output(self, logger) {
+  match self {
+    Refused(msg) => logger.write_string("Refused(" + msg + ")")
+  }
+}
+
+///|
+pub extend Refused with Show::{to_string, output}
+
+///|
+pub extend Refused with Debug::{to_repr}
+
+///|
+pub extend Refused with Eq::{not_equal, equal}
+
+///|
+/// Parse an HTTP Basic `Authorization` header value into credentials (← FastAPI's `HTTPBasic`).
+/// Matches the `Basic` scheme case-insensitively (RFC 7617), base64-decodes the rest, and
 /// splits on the first colon so a password may itself contain colons.
-pub fn parse_basic_auth(header : String) -> HttpBasicCredentials? {
+/// Raises `Refused` for a non-Basic scheme or missing colon.
+pub fn parse_basic_auth(header : String) -> HttpBasicCredentials raise Refused {
   let trimmed = trim_spaces(header)
   let prefix = "basic "
-  guard trimmed.length() >= prefix.length() else { return None }
+  guard trimmed.length() >= prefix.length() else {
+    raise Refused("authorization header is not Basic")
+  }
   guard trimmed[0:prefix.length()].to_owned().to_lower() == prefix else {
-    return None
+    raise Refused("authorization header is not Basic")
   }
   let encoded = trim_spaces(trimmed[prefix.length():].to_owned())
   let decoded = @utf8.decode_lossy(@base64.decode_lossy(encoded)[:])
   let colon = first_colon(decoded)
-  guard colon >= 0 else { return None }
-  Some({
+  guard colon >= 0 else {
+    raise Refused("Basic credentials missing colon separator")
+  }
+  {
     username: decoded[0:colon].to_owned(),
     password: decoded[colon + 1:].to_owned(),
-  })
+  }
 }
 
 ///|
 /// The HTTP Basic credentials on this request (← FastAPI's `HTTPBasic` dependency), or `None`.
 pub fn Context::http_basic(self : Context) -> HttpBasicCredentials? {
   match self.request.header("authorization") {
-    Some(h) => parse_basic_auth(h)
+    Some(h) => Some(parse_basic_auth(h)) catch { _ => None }
     None => None
   }
 }

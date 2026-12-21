@@ -61,8 +61,10 @@ pub fn Context::serve(
         ask.unchanged(etag=tag, modified?) else {
         return @moonasgi.Response::new(200, headers, body(verb, content))
       }
-      guard @range.decode(field[:]) is Some(specs) else {
-        return @moonasgi.Response::new(200, headers, body(verb, content))
+      let specs = match (Some(@range.decode(field[:])) catch { _ => None }) {
+        Some(s) => s
+        None =>
+          return @moonasgi.Response::new(200, headers, body(verb, content))
       }
       let whole = content.length().to_int64()
       guard @range.measure(specs[:], length=whole) is Some(parts) else {

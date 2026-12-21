@@ -49,14 +49,15 @@ async fn main {
   println("GET /whoami -> \{r.status} \{@utf8.decode_lossy(r.body[:])}")
 
   // parse_basic_auth splits on the first colon, so a password may contain colons.
-  let cred = @moonapi.parse_basic_auth(
-    "Basic " + @base64.encode(@utf8.encode("qwq:a:b:c")[:]),
-  )
-  match cred {
-    Some(c) =>
-      println("parse_basic_auth -> user=\{c.username} pass=\{c.password}")
-    None => println("parse_basic_auth -> none")
+  let cred = try {
+    let c = @moonapi.parse_basic_auth(
+      "Basic " + @base64.encode(@utf8.encode("qwq:a:b:c")[:]),
+    )
+    "user=\{c.username} pass=\{c.password}"
+  } catch {
+    _ => "refused"
   }
+  println("parse_basic_auth -> \{cred}")
   println("--- Swagger 2.0 (securityDefinitions) ---")
   println(app.openapi_json(version=Swagger20))
   println("--- OpenAPI 3.1.0 (securitySchemes) ---")

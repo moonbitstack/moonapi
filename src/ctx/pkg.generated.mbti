@@ -2,6 +2,7 @@
 package "moonbitstack/moonapi/ctx"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "moonbitstack/moonapi/schema",
   "moonbitstack/moonasgi/http",
@@ -12,11 +13,21 @@ import {
 }
 
 // Values
-pub fn parse_basic_auth(String) -> HttpBasicCredentials?
+pub fn parse_basic_auth(String) -> HttpBasicCredentials raise Refused
 
 pub fn split_scopes(String) -> Array[String]
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Refused(String)
+}
+pub fn Refused::equal(Self, Self) -> Bool
+pub fn Refused::not_equal(Self, Self) -> Bool
+pub fn Refused::output(Self, &Logger) -> Unit
+pub fn Refused::to_repr(Self) -> @debug.Repr
+pub fn Refused::to_string(Self) -> String
+pub impl Show for Refused
 
 // Types and methods
 pub struct BackgroundTasks {

@@ -26,14 +26,14 @@
     <div class="side-nav">
       <a href="#pkg-moonapi"><span class="at">@</span>moonapi<span class="cnt">222</span></a>
 <a href="#pkg-agent"><span class="at">@</span>agent<span class="cnt">4</span></a>
-<a href="#pkg-ctx"><span class="at">@</span>ctx<span class="cnt">36</span></a>
+<a href="#pkg-ctx"><span class="at">@</span>ctx<span class="cnt">41</span></a>
 <a href="#pkg-di"><span class="at">@</span>di<span class="cnt">15</span></a>
 <a href="#pkg-endpoint"><span class="at">@</span>endpoint<span class="cnt">24</span></a>
 <a href="#pkg-exceptions"><span class="at">@</span>exceptions<span class="cnt">2</span></a>
 <a href="#pkg-laws"><span class="at">@</span>laws<span class="cnt">3</span></a>
 <a href="#pkg-openapi"><span class="at">@</span>openapi<span class="cnt">34</span></a>
 <a href="#pkg-route"><span class="at">@</span>route<span class="cnt">59</span></a>
-<a href="#pkg-schema"><span class="at">@</span>schema<span class="cnt">52</span></a>
+<a href="#pkg-schema"><span class="at">@</span>schema<span class="cnt">57</span></a>
 <a href="#pkg-security"><span class="at">@</span>security<span class="cnt">47</span></a>
 <a href="#pkg-socket"><span class="at">@</span>socket<span class="cnt">24</span></a>
 <a href="#pkg-static"><span class="at">@</span>static<span class="cnt">8</span></a>
@@ -1291,9 +1291,9 @@
 
 <section class="api-item" id="moonapi-parse_basic_auth">
   <span class="kind kind-fn">function</span>
-  <pre class="sig"><code>pub fn parse_basic_auth(String) -&gt; @ctx.HttpBasicCredentials?</code></pre>
+  <pre class="sig"><code>pub fn parse_basic_auth(String) -&gt; @ctx.HttpBasicCredentials raise @ctx.Refused</code></pre>
   
-  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>String</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>@ctx.HttpBasicCredentials?</code></p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>String</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>@ctx.HttpBasicCredentials raise @ctx.Refused</code></p>
   
 </section>
 
@@ -1993,9 +1993,9 @@
 
 <section class="api-item" id="ctx-parse_basic_auth">
   <span class="kind kind-fn">function</span>
-  <pre class="sig"><code>pub fn parse_basic_auth(String) -&gt; HttpBasicCredentials?</code></pre>
-  <p class="doc">Parse an HTTP Basic <code>Authorization</code> header value into credentials , or <code>None</code>. Matches the <code>Basic</code> scheme case-insensitively (RFC 7617), base64-decodes the rest, and splits on the first colon so a password may itself contain colons.</p>
-  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>String</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>HttpBasicCredentials?</code></p>
+  <pre class="sig"><code>pub fn parse_basic_auth(String) -&gt; HttpBasicCredentials raise Refused</code></pre>
+  <p class="doc">Parse an HTTP Basic <code>Authorization</code> header value into credentials . Matches the <code>Basic</code> scheme case-insensitively (RFC 7617), base64-decodes the rest, and splits on the first colon so a password may itself contain colons. Raises <code>Refused</code> for a non-Basic scheme or missing colon.</p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>String</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>HttpBasicCredentials raise Refused</code></p>
   
 </section>
 
@@ -2265,6 +2265,47 @@
   <pre class="sig"><code>pub fn OAuth2PasswordRequestForm::not_equal(Self, Self) -&gt; Bool</code></pre>
   
   <p class="returns">Returns <code>Bool</code></p>
+  
+</section>
+<h3 class="grp">Methods on <code>Refused</code></h3>
+
+<section class="api-item" id="ctx-Refused-equal">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Refused::equal(Self, Self) -&gt; Bool</code></pre>
+  
+  <p class="returns">Returns <code>Bool</code></p>
+  
+</section>
+
+<section class="api-item" id="ctx-Refused-not_equal">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Refused::not_equal(Self, Self) -&gt; Bool</code></pre>
+  
+  <p class="returns">Returns <code>Bool</code></p>
+  
+</section>
+
+<section class="api-item" id="ctx-Refused-output">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Refused::output(Self, &amp;Logger) -&gt; Unit</code></pre>
+  
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>&amp;Logger</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Unit</code></p>
+  
+</section>
+
+<section class="api-item" id="ctx-Refused-to_repr">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Refused::to_repr(Self) -&gt; @debug.Repr</code></pre>
+  
+  <p class="returns">Returns <code>@debug.Repr</code></p>
+  
+</section>
+
+<section class="api-item" id="ctx-Refused-to_string">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Refused::to_string(Self) -&gt; String</code></pre>
+  
+  <p class="returns">Returns <code>String</code></p>
   
 </section>
 </section>
@@ -3561,10 +3602,10 @@ app.view(&quot;/articles&quot;, Articles::{ db })</code></pre></div>
 
 <section class="api-item" id="schema-parse_int">
   <span class="kind kind-fn">function</span>
-  <pre class="sig"><code>pub fn parse_int(String) -&gt; Int32?</code></pre>
-  <p class="doc">Parse a base-10 integer, <code>None</code> if <code>s</code> is not a well-formed integer literal (optional leading <code>+</code>/<code>-</code>, then one or more ASCII digits, nothing else).</p>
+  <pre class="sig"><code>pub fn parse_int(String) -&gt; Int32 raise Refused</code></pre>
+  <p class="doc">Parse a base-10 integer; raises <code>Refused</code> if <code>s</code> is not a well-formed integer literal (optional leading <code>+</code>/<code>-</code>, then one or more ASCII digits, nothing else).</p>
 <p class="doc">Not core&#x27;s <code>@strconv.parse_int</code>: that one also takes <code>0x</code> prefixes and underscores, which a query or path parameter must not quietly accept.</p>
-  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>String</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Int32?</code></p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>String</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Int32 raise Refused</code></p>
   
 </section>
 
@@ -3721,6 +3762,47 @@ app.view(&quot;/articles&quot;, Articles::{ db })</code></pre></div>
   <pre class="sig"><code>pub fn OpenApiVersion::not_equal(Self, Self) -&gt; Bool</code></pre>
   
   <p class="returns">Returns <code>Bool</code></p>
+  
+</section>
+<h3 class="grp">Methods on <code>Refused</code></h3>
+
+<section class="api-item" id="schema-Refused-equal">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Refused::equal(Self, Self) -&gt; Bool</code></pre>
+  
+  <p class="returns">Returns <code>Bool</code></p>
+  
+</section>
+
+<section class="api-item" id="schema-Refused-not_equal">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Refused::not_equal(Self, Self) -&gt; Bool</code></pre>
+  
+  <p class="returns">Returns <code>Bool</code></p>
+  
+</section>
+
+<section class="api-item" id="schema-Refused-output">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Refused::output(Self, &amp;Logger) -&gt; Unit</code></pre>
+  
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>&amp;Logger</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Unit</code></p>
+  
+</section>
+
+<section class="api-item" id="schema-Refused-to_repr">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Refused::to_repr(Self) -&gt; @debug.Repr</code></pre>
+  
+  <p class="returns">Returns <code>@debug.Repr</code></p>
+  
+</section>
+
+<section class="api-item" id="schema-Refused-to_string">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn Refused::to_string(Self) -&gt; String</code></pre>
+  
+  <p class="returns">Returns <code>String</code></p>
   
 </section>
 <h3 class="grp">Methods on <code>Schema</code></h3>
