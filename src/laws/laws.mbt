@@ -34,3 +34,18 @@ pub fn clamp_route_depth(
     depth
   }
 }
+
+///|
+pub fn refill_zero_preserves(
+  tokens : Int32,
+  capacity : Int32,
+) -> Int32 where {
+  proof_require: tokens >= 0 && capacity >= 0 && tokens <= capacity,
+  proof_ensure: r => r == tokens,
+} {
+  if tokens + 0 > capacity {
+    capacity
+  } else {
+    tokens + 0
+  }
+}

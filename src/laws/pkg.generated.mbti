@@ -6,6 +6,8 @@ pub fn clamp_route_depth(Int32) -> Int32
 
 pub fn refill_tokens(Int32, Int32, Int32) -> Int32
 
+pub fn refill_zero_preserves(Int32, Int32) -> Int32
+
 pub fn route_priority(Int32, Int32) -> Int32
 
 // Errors

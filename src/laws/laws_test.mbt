@@ -6,4 +6,6 @@ test "moonapi formal laws" {
   assert_eq(@laws.clamp_route_depth(-1), 0)
   assert_eq(@laws.clamp_route_depth(100), 64)
   assert_eq(@laws.clamp_route_depth(4), 4)
+  assert_eq(@laws.refill_zero_preserves(5, 10), 5)
+  assert_eq(@laws.refill_zero_preserves(10, 10), 10)
 }

@@ -1,6 +1,6 @@
 name = "moonbitstack/moonapi"
 
-version = "0.22.0"
+version = "0.23.0"
 
 readme = "README.md"
 
@@ -53,7 +53,10 @@ keywords = [
   "agent-skills",
   "skill",
   "fastapi",
-  "moonbit",
+  "litestar",
+  "starlette",
+  "axum",
+  "salvo",
 ]
 
 description = "A typed web framework for MoonBit."
@@ -61,7 +64,7 @@ description = "A typed web framework for MoonBit."
 import {
   "moonbitlang/async@0.22.11",
   "moonbitlang/parser@0.4.9",
-  "moonbitstack/moonasgi@0.14.2",
+  "moonbitstack/moonasgi@0.15.0",
   "moonbitstack/moonast@0.3.3",
   "moonbitstack/moonbase@0.6.0",
   "moonbitstack/mooncred@0.9.3",
@@ -73,7 +76,7 @@ import {
   "moonbitstack/moonjson@0.5.5",
   "moonbitstack/moonkart@0.2.8",
   "moonbitstack/moonknob@0.3.1",
-  "moonbitstack/moonmcp@0.3.0",
+  "moonbitstack/moonmcp@0.3.1",
   "moonbitstack/moonmime@0.3.4",
   "moonbitstack/moonmodel@0.2.6",
   "moonbitstack/moonpug@0.4.3",

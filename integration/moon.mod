@@ -8,7 +8,7 @@ repository = "https://github.com/moonbitstack/moonapi"
 
 license = "Apache-2.0"
 
-keywords = [ "moonapi", "moonorm", "moonmodel", "sqlite", "example", "moonbit" ]
+keywords = [ "moonapi", "moonorm", "moonmodel", "sqlite", "example" ]
 
 description = "A full service, and one description of a task driving moonapi's validation and document, and moonorm's table and rows."
 
