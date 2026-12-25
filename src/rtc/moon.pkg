@@ -1,0 +1,21 @@
+// WebRTC RFC 9725 WHIP/WHEP signaling router backed by moonrtc/whip.
+import {
+  "moonbitstack/moonapi/route",
+  "moonbitstack/moonapi/endpoint",
+  "moonbitstack/moonapi/status",
+  "moonbitstack/moonasgi",
+  "moonbitstack/moonrtc/whip",
+  "moonbitstack/moonrtc/sdp",
+}
+
+import {
+  "moonbitlang/async",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitstack/moonasgi/testing",
+} for "wbtest"
+
+warnings = "-unused_package"
+
+options(
+  targets: { "whip_wbtest.mbt": [ "native", "wasm", "js" ] },
+)

@@ -1,6 +1,6 @@
 name = "moonbitstack/moonapi"
 
-version = "0.24.1"
+version = "0.25.0"
 
 readme = "README.md"
 
@@ -57,6 +57,9 @@ keywords = [
   "starlette",
   "axum",
   "salvo",
+  "webrtc",
+  "whip",
+  "whep",
 ]
 
 description = "A typed web framework for MoonBit."
@@ -85,4 +88,5 @@ import {
   "moonbitstack/moonurl@0.4.1",
   "moonbitstack/moonzip@0.7.1",
   "moonbitstack/mooni18n@0.2.0",
+  "moonbitstack/moonrtc@0.2.2",
 }

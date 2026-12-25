@@ -1,11 +1,26 @@
 // Routes and routers: the method, the path template, and the handler.
 import {
+  "moonbitlang/async",
+  "moonbitlang/core/encoding/utf8",
   "moonbitstack/moonapi/socket",
   "moonbitstack/moonapi/ctx",
+  "moonbitstack/moonapi/exceptions",
+  "moonbitstack/moonapi/schema",
   "moonbitstack/moonapi/status",
   "moonbitstack/moonapi/endpoint",
   "moonbitstack/moonapi/security",
   "moonbitstack/moonasgi",
   "moonbitstack/moonhttp/method",
+  "moonbitstack/moonjson",
   "moonbitstack/moonregex",
 }
+
+import {
+  "moonbitstack/moonasgi/testing",
+} for "wbtest"
+
+warnings = "-unused_package"
+
+options(
+  targets: { "asgi_wbtest.mbt": [ "native", "wasm", "js" ] },
+)

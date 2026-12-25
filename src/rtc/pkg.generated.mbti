@@ -1,0 +1,18 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonapi/rtc"
+
+import {
+  "moonbitstack/moonapi/route",
+  "moonbitstack/moonrtc/whip",
+}
+
+// Values
+pub fn whip_router(@whip.SignalingServer, whip_path? : String, whep_path? : String, resource_prefix? : String) -> @route.Router
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

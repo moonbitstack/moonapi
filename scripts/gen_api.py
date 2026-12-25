@@ -28,6 +28,7 @@ PKG_BLURB = {
     "exceptions": "HTTP exceptions and the error types the framework raises and renders.",
     "openapi": "The OpenAPI document model and the bundled documentation UIs.",
     "route": "Routers, route tables, class-based views, and mounting sub-applications.",
+    "rtc": "RFC 9725 WHIP and WHEP WebRTC signaling routers backed by moonrtc.",
     "schema": "JSON Schema types, constraints, and validation used for bodies and documents.",
     "security": "Authentication schemes, security requirements, and their runtime enforcers.",
     "socket": "WebSocket connections, messages, and lifecycle handling.",
