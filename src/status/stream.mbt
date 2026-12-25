@@ -32,9 +32,9 @@ pub fn Stream::new(
 ///|
 /// Where a stream's body goes. The app makes one per response; a test or another driver makes
 /// one over its own sink.
-pub struct Writer {
-  priv sink : async (Bytes) -> Unit
-  priv fields : Array[(String, String)]
+struct Writer {
+  sink : async (Bytes) -> Unit
+  fields : Array[(String, String)]
 }
 
 ///|

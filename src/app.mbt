@@ -46,6 +46,8 @@ pub struct App {
   mut clock : () -> Int64
   // The container a route's declared `dependencies` are resolved through.
   mut deps : @di.Deps?
+  // Optional typed `@moondi` container attached to the application.
+  mut typed_container : @di.TypedContainer?
   redirect_slashes : Bool
   // Requests this API sends to its subscribers (← FastAPI's `app.webhooks`):
   // documented under OpenAPI 3.1's `webhooks`, never served. A route's path is
@@ -99,6 +101,7 @@ pub fn App::new(
     info: @openapi.ApiInfo::new(),
     clock: () => 0L,
     deps: None,
+    typed_container: None,
     redirect_slashes,
     webhooks: @route.Router::new(),
     docs,
@@ -119,6 +122,19 @@ pub fn App::new(
 /// handler as though it had is worse than saying so.
 pub fn App::depends(self : App, deps : @di.Deps) -> Unit {
   self.deps = Some(deps)
+}
+
+///|
+/// Attach a typed `@moondi` container to the application for request or
+/// lifecycle wiring.
+pub fn App::use_container(self : App, container : @di.TypedContainer) -> Unit {
+  self.typed_container = Some(container)
+}
+
+///|
+/// Return the typed `@moondi` container attached to this application, if any.
+pub fn App::container(self : App) -> @di.TypedContainer? {
+  self.typed_container
 }
 
 ///|

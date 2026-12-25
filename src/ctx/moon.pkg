@@ -3,6 +3,7 @@
 import {
   "moonbitstack/moonapi/status",
   "moonbitstack/moonapi/schema",
+  "moonbitstack/moonmodel",
   "moonbitstack/moonasgi",
   "moonbitstack/moonbase/base64",
   "moonbitstack/moonjson",

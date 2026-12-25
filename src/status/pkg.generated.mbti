@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonapi/status"
 
 import {
@@ -183,6 +183,8 @@ pub fn json(Int32, @json.Json) -> @http.Response
 
 pub fn redirect(String, status? : Int32) -> @http.Response
 
+pub fn[T : IntoResponse] reply(T) -> @http.Response
+
 pub fn set_cookie(@http.Response, String, String, max_age? : Int32, expires? : @moondate.Moment, path? : String?, domain? : String, secure? : Bool, http_only? : Bool, same_site? : @cookie.SameSite?) -> @http.Response
 
 pub fn sse(async (Events) -> Unit, status? : Int32, headers? : Array[(String, String)], space? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Array[(String, String)]]) -> Stream
@@ -192,9 +194,7 @@ pub fn text(Int32, String) -> @http.Response
 // Errors
 
 // Types and methods
-pub struct Events {
-  // private fields
-}
+type Events
 pub async fn Events::ping(Self, comment? : String) -> Unit
 pub async fn Events::send(Self, @sse.Event) -> Unit
 
@@ -217,9 +217,7 @@ pub(all) struct Stream {
 }
 pub fn Stream::new(async (Writer) -> Unit, status? : Int32, headers? : Array[(String, String)], early_hints? : Array[Array[String]], trailers? : Bool) -> Self
 
-pub struct Writer {
-  // private fields
-}
+type Writer
 pub fn Writer::new(async (Bytes) -> Unit) -> Self
 pub fn Writer::trailer(Self, String, String) -> Unit
 pub fn Writer::trailers(Self) -> Array[(String, String)]
@@ -234,3 +232,10 @@ pub using @sse {type Event}
 pub using @cookie {type SameSite}
 
 // Traits
+pub(open) trait IntoResponse {
+  fn into_response(Self) -> @http.Response
+}
+pub impl IntoResponse for String
+pub impl IntoResponse for Bytes
+pub impl IntoResponse for @json.Json
+pub impl IntoResponse for @http.Response

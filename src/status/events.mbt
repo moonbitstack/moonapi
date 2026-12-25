@@ -3,9 +3,9 @@
 
 ///|
 /// The event side of a `text/event-stream`: each `send` is one frame, written as its own chunk.
-pub struct Events {
-  priv writer : Writer
-  priv space : Bool
+struct Events {
+  writer : Writer
+  space : Bool
 }
 
 ///|

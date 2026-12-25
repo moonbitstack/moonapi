@@ -24,9 +24,9 @@
   <aside class="sidebar">
     <h4>Packages</h4>
     <div class="side-nav">
-      <a href="#pkg-moonapi"><span class="at">@</span>moonapi<span class="cnt">222</span></a>
+      <a href="#pkg-moonapi"><span class="at">@</span>moonapi<span class="cnt">225</span></a>
 <a href="#pkg-agent"><span class="at">@</span>agent<span class="cnt">4</span></a>
-<a href="#pkg-ctx"><span class="at">@</span>ctx<span class="cnt">41</span></a>
+<a href="#pkg-ctx"><span class="at">@</span>ctx<span class="cnt">42</span></a>
 <a href="#pkg-di"><span class="at">@</span>di<span class="cnt">15</span></a>
 <a href="#pkg-endpoint"><span class="at">@</span>endpoint<span class="cnt">24</span></a>
 <a href="#pkg-exceptions"><span class="at">@</span>exceptions<span class="cnt">2</span></a>
@@ -37,7 +37,7 @@
 <a href="#pkg-security"><span class="at">@</span>security<span class="cnt">47</span></a>
 <a href="#pkg-socket"><span class="at">@</span>socket<span class="cnt">24</span></a>
 <a href="#pkg-static"><span class="at">@</span>static<span class="cnt">8</span></a>
-<a href="#pkg-status"><span class="at">@</span>status<span class="cnt">105</span></a>
+<a href="#pkg-status"><span class="at">@</span>status<span class="cnt">106</span></a>
 <a href="#pkg-templates"><span class="at">@</span>templates<span class="cnt">5</span></a>
     </div>
   </aside>
@@ -85,10 +85,10 @@
 
 <section class="api-item" id="moonapi-App">
   <span class="kind kind-struct">struct</span>
-  <pre class="sig"><code>pub struct App { router : @route.Router layers : Array[&amp;@mid.Layer] exception_handlers : Array[(@ctx.Context, Error) -&gt; @http.Response?] security_schemes : Array[@security.DeclaredScheme] enforcers : Map[String, (@ctx.Context, @security.SecurityScopes, Int64) -&gt; Result[@security.AuthenticatedUser, @http.Response]] status_handlers : Map[Int32, (@ctx.Context) -&gt; @http.Response] mounts : Array[(String, Mount)] startup_hooks : Array[async (Map[String, @json.Json]) -&gt; Unit] shutdown_hooks : Array[async (Map[String, @json.Json]) -&gt; Unit] mut info : @openapi.ApiInfo mut clock : () -&gt; Int64 mut deps : @di.Deps? redirect_slashes : Bool webhooks : @route.Router mut docs : Docs? mut docs_served : Bool }</code></pre>
+  <pre class="sig"><code>pub struct App { router : @route.Router layers : Array[&amp;@mid.Layer] exception_handlers : Array[(@ctx.Context, Error) -&gt; @http.Response?] security_schemes : Array[@security.DeclaredScheme] enforcers : Map[String, (@ctx.Context, @security.SecurityScopes, Int64) -&gt; Result[@security.AuthenticatedUser, @http.Response]] status_handlers : Map[Int32, (@ctx.Context) -&gt; @http.Response] mounts : Array[(String, Mount)] startup_hooks : Array[async (Map[String, @json.Json]) -&gt; Unit] shutdown_hooks : Array[async (Map[String, @json.Json]) -&gt; Unit] mut info : @openapi.ApiInfo mut clock : () -&gt; Int64 mut deps : @di.Deps? mut typed_container : @moondi.Container? redirect_slashes : Bool webhooks : @route.Router mut docs : Docs? mut docs_served : Bool }</code></pre>
   <p class="doc">A moonapi application: routes and WebSocket routes, the layers around them, exception and per-status handlers, mounts, the security schemes the OpenAPI document surfaces (with their runtime enforcers), lifespan hooks, and the verification clock. Compiles to an ASGI application any server (mooncat) can run.</p>
   
-  <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>router</td><td><code>@route.Router</code></td></tr><tr><td class='pname'>layers</td><td><code>Array[&amp;@mid.Layer]</code></td></tr><tr><td class='pname'>exception_handlers</td><td><code>Array[(@ctx.Context, Error) -&gt; @http.Response?]</code></td></tr><tr><td class='pname'>security_schemes</td><td><code>Array[@security.DeclaredScheme]</code></td></tr><tr><td class='pname'>enforcers</td><td><code>Map[String, (@ctx.Context, @security.SecurityScopes, Int64) -&gt; Result[@security.AuthenticatedUser, @http.Response]]</code></td></tr><tr><td class='pname'>status_handlers</td><td><code>Map[Int32, (@ctx.Context) -&gt; @http.Response]</code></td></tr><tr><td class='pname'>mounts</td><td><code>Array[(String, Mount)]</code></td></tr><tr><td class='pname'>startup_hooks</td><td><code>Array[async (Map[String, @json.Json]) -&gt; Unit]</code></td></tr><tr><td class='pname'>shutdown_hooks</td><td><code>Array[async (Map[String, @json.Json]) -&gt; Unit]</code></td></tr><tr><td class='pname'>info <span class=mut>mut</span></td><td><code>@openapi.ApiInfo</code></td></tr><tr><td class='pname'>clock <span class=mut>mut</span></td><td><code>() -&gt; Int64</code></td></tr><tr><td class='pname'>deps <span class=mut>mut</span></td><td><code>@di.Deps?</code></td></tr><tr><td class='pname'>redirect_slashes</td><td><code>Bool</code></td></tr><tr><td class='pname'>webhooks</td><td><code>@route.Router</code></td></tr><tr><td class='pname'>docs <span class=mut>mut</span></td><td><code>Docs?</code></td></tr><tr><td class='pname'>docs_served <span class=mut>mut</span></td><td><code>Bool</code></td></tr></tbody></table>
+  <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>router</td><td><code>@route.Router</code></td></tr><tr><td class='pname'>layers</td><td><code>Array[&amp;@mid.Layer]</code></td></tr><tr><td class='pname'>exception_handlers</td><td><code>Array[(@ctx.Context, Error) -&gt; @http.Response?]</code></td></tr><tr><td class='pname'>security_schemes</td><td><code>Array[@security.DeclaredScheme]</code></td></tr><tr><td class='pname'>enforcers</td><td><code>Map[String, (@ctx.Context, @security.SecurityScopes, Int64) -&gt; Result[@security.AuthenticatedUser, @http.Response]]</code></td></tr><tr><td class='pname'>status_handlers</td><td><code>Map[Int32, (@ctx.Context) -&gt; @http.Response]</code></td></tr><tr><td class='pname'>mounts</td><td><code>Array[(String, Mount)]</code></td></tr><tr><td class='pname'>startup_hooks</td><td><code>Array[async (Map[String, @json.Json]) -&gt; Unit]</code></td></tr><tr><td class='pname'>shutdown_hooks</td><td><code>Array[async (Map[String, @json.Json]) -&gt; Unit]</code></td></tr><tr><td class='pname'>info <span class=mut>mut</span></td><td><code>@openapi.ApiInfo</code></td></tr><tr><td class='pname'>clock <span class=mut>mut</span></td><td><code>() -&gt; Int64</code></td></tr><tr><td class='pname'>deps <span class=mut>mut</span></td><td><code>@di.Deps?</code></td></tr><tr><td class='pname'>typed_container <span class=mut>mut</span></td><td><code>@moondi.Container?</code></td></tr><tr><td class='pname'>redirect_slashes</td><td><code>Bool</code></td></tr><tr><td class='pname'>webhooks</td><td><code>@route.Router</code></td></tr><tr><td class='pname'>docs <span class=mut>mut</span></td><td><code>Docs?</code></td></tr><tr><td class='pname'>docs_served <span class=mut>mut</span></td><td><code>Bool</code></td></tr></tbody></table>
 </section>
 
 <section class="api-item" id="moonapi-AuthenticatedUser">
@@ -282,6 +282,14 @@
   <span class="kind kind-type">type</span>
   <pre class="sig"><code>pub type Middleware = async (@http.Request, async (@http.Request) -&gt; @http.Response) -&gt; @http.Response</code></pre>
   <p class="doc">A request-level middleware : the request and <code>call_next</code>, which runs the rest of the application, in; the response out. The response comes back whole, so a stream behind it is gathered first; a middleware that must keep streams streaming is a <code>@mid.Layer</code>.</p>
+  
+  
+</section>
+
+<section class="api-item" id="moonapi-Mount">
+  <span class="kind kind-type">type</span>
+  <pre class="sig"><code>type Mount</code></pre>
+  
   
   
 </section>
@@ -1451,6 +1459,14 @@
   
 </section>
 
+<section class="api-item" id="moonapi-App-container">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn App::container(Self) -&gt; @moondi.Container?</code></pre>
+  <p class="doc">Return the typed <code>@moondi</code> container attached to this application, if any.</p>
+  <p class="returns">Returns <code>@moondi.Container?</code></p>
+  
+</section>
+
 <section class="api-item" id="moonapi-App-delete">
   <span class="kind kind-fn">function</span>
   <pre class="sig"><code>pub fn App::delete(Self, String, async (@ctx.Context) -&gt; @http.Response, summary? : String, description? : String, tags? : Array[String], deprecated? : Bool, operation_id? : String, status_code? : Int32, response_class? : @status.ResponseClass, responses? : Array[@endpoint.ResponseSpec], name? : String, endpoint? : @endpoint.Endpoint, security? : Array[@security.SecurityRequirement], dependencies? : Array[String], include_in_schema? : Bool, validate? : Bool, openapi_extra? : @json.Json, callbacks? : Array[@route.Route], hoops? : Array[async (@ctx.Context, async (@ctx.Context) -&gt; @route.Reply) -&gt; @route.Reply], regex? : String, glob? : String) -&gt; Unit</code></pre>
@@ -1816,6 +1832,14 @@
   
 </section>
 
+<section class="api-item" id="moonapi-App-use_container">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn App::use_container(Self, @moondi.Container) -&gt; Unit</code></pre>
+  <p class="doc">Attach a typed <code>@moondi</code> container to the application for request or lifecycle wiring.</p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>@moondi.Container</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Unit</code></p>
+  
+</section>
+
 <section class="api-item" id="moonapi-App-view">
   <span class="kind kind-fn">function</span>
   <pre class="sig"><code>pub fn App::view(Self, String, &amp;@route.View, name? : String, tags? : Array[String], security? : Array[@security.SecurityRequirement], dependencies? : Array[String], deprecated? : Bool, include_in_schema? : Bool, hoops? : Array[async (@ctx.Context, async (@ctx.Context) -&gt; @route.Reply) -&gt; @route.Reply]) -&gt; Unit</code></pre>
@@ -1935,8 +1959,8 @@
 <h3 class="grp">Types</h3>
 
 <section class="api-item" id="ctx-BackgroundTasks">
-  <span class="kind kind-struct">struct</span>
-  <pre class="sig"><code>pub struct BackgroundTasks { // private fields }</code></pre>
+  <span class="kind kind-type">type</span>
+  <pre class="sig"><code>type BackgroundTasks</code></pre>
   <p class="doc">A queue of deferred tasks. A handler adds to <code>ctx.background</code>; the app runs the queue in the order tasks were added, after the response is sent and within the same request.</p>
   
   
@@ -1948,6 +1972,14 @@
   <p class="doc">The per-request context handed to a handler: the request with its body read, the path parameters the matched route extracted (its <code>{name}</code> pieces), the ASGI scope it arrived on (<code>root_path</code>, the peer, the lifespan <code>state</code>, the extensions), and the request&#x27;s background tasks.</p>
   
   <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>request</td><td><code>@http.Request</code></td></tr><tr><td class='pname'>params</td><td><code>Map[String, String]</code></td></tr><tr><td class='pname'>scope</td><td><code>@moonbitstack/moonasgi/spec.HttpScope</code></td></tr><tr><td class='pname'>background</td><td><code>BackgroundTasks</code></td></tr></tbody></table>
+</section>
+
+<section class="api-item" id="ctx-Extractor">
+  <span class="kind kind-trait">trait</span>
+  <pre class="sig"><code>pub(open) trait Extractor { fn extract(Context) -&gt; Result[Self, Array[@schema.ValidationError]] }</code></pre>
+  <p class="doc">Open contract for extracting a typed value from a request <code>Context</code>. Implementations stay total by returning <code>Err(...)</code> with -shaped <code>ValidationError</code> entries rather than raising.</p>
+  
+  
 </section>
 
 <section class="api-item" id="ctx-Form">
@@ -4632,9 +4664,17 @@ app.view(&quot;/articles&quot;, Articles::{ db })</code></pre></div>
 </section>
 
 <section class="api-item" id="status-Events">
-  <span class="kind kind-struct">struct</span>
-  <pre class="sig"><code>pub struct Events { // private fields }</code></pre>
+  <span class="kind kind-type">type</span>
+  <pre class="sig"><code>type Events</code></pre>
   <p class="doc">The event side of a <code>text/event-stream</code>: each <code>send</code> is one frame, written as its own chunk.</p>
+  
+  
+</section>
+
+<section class="api-item" id="status-IntoResponse">
+  <span class="kind kind-trait">trait</span>
+  <pre class="sig"><code>pub(open) trait IntoResponse { fn into_response(Self) -&gt; @http.Response }</code></pre>
+  <p class="doc">Open contract for converting handler return values into <code>@moonasgi.Response</code>.</p>
   
   
 </section>
@@ -4666,8 +4706,8 @@ app.view(&quot;/articles&quot;, Articles::{ db })</code></pre></div>
 </section>
 
 <section class="api-item" id="status-Writer">
-  <span class="kind kind-struct">struct</span>
-  <pre class="sig"><code>pub struct Writer { // private fields }</code></pre>
+  <span class="kind kind-type">type</span>
+  <pre class="sig"><code>type Writer</code></pre>
   <p class="doc">Where a stream&#x27;s body goes. The app makes one per response; a test or another driver makes one over its own sink.</p>
   
   
@@ -5509,8 +5549,8 @@ app.view(&quot;/articles&quot;, Articles::{ db })</code></pre></div>
 </section>
 
 <section class="api-item" id="templates-Templates">
-  <span class="kind kind-struct">struct</span>
-  <pre class="sig"><code>pub struct Templates { // private fields }</code></pre>
+  <span class="kind kind-type">type</span>
+  <pre class="sig"><code>type Templates</code></pre>
   <p class="doc">Templates rendered into HTML responses , over any <code>moonpug/spec.TemplateEngine</code> (by default a <code>moonpug.Env</code>, which holds the loader, the settings, the filters and the globals).</p>
 <p class="doc">Every template sees <code>request</code>: its <code>method</code>, <code>url</code>, <code>path</code>, <code>root_path</code>, the first value of each <code>query</code> parameter, the <code>headers</code> and the path <code>params</code>. Given <code>url_for</code>, it also sees <code>url_for(name, **params)</code>, which resolves a named route; pass <code>(name, params) =&gt; app.url_for(name, params~)</code>.</p>
   

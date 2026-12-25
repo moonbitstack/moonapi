@@ -77,9 +77,11 @@ pub using @status {
   HTTP_511_NETWORK_AUTHENTICATION_REQUIRED,
   json,
   redirect,
+  reply,
   set_cookie,
   sse,
   text,
+  trait IntoResponse,
   type Events,
   type ResponseClass,
   type Stream,
@@ -135,6 +137,7 @@ pub using @schema {
 
 ///|
 pub using @ctx {
+  trait Extractor,
   type BackgroundTasks,
   type Context,
   type HttpBasicCredentials,

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonapi"
 
 import {
@@ -18,6 +18,7 @@ import {
   "moonbitstack/moonasgi/mid",
   "moonbitstack/moonasgi/spec",
   "moonbitstack/moondate",
+  "moonbitstack/moondi",
   "moonbitstack/moonhttp/cookie",
   "moonbitstack/moonhttp/method",
   "moonbitstack/moonkart",
@@ -223,6 +224,8 @@ pub let redocly_js : String
 
 pub fn redocly_ui(spec_url? : String, title? : String, js_url? : String, extra? : Map[String, @json.Json], theme? : @openapi.Theme) -> String
 
+pub fn[T : @status.IntoResponse] reply(T) -> @http.Response
+
 pub fn scalar_ui(spec_url? : String, title? : String, js_url? : String, extra? : Map[String, @json.Json], theme? : @openapi.Theme) -> String
 
 pub fn[T : @schema.ToSchema] schema_of(T) -> @schema.Schema
@@ -269,6 +272,7 @@ pub struct App {
   mut info : @openapi.ApiInfo
   mut clock : () -> Int64
   mut deps : @di.Deps?
+  mut typed_container : @moondi.Container?
   redirect_slashes : Bool
   webhooks : @route.Router
   mut docs : Docs?
@@ -276,6 +280,7 @@ pub struct App {
 }
 pub fn App::add_security_scheme(Self, String, @security.SecurityScheme, description? : String) -> Unit
 pub fn App::add_status_handler(Self, Int32, (@ctx.Context) -> @http.Response) -> Unit
+pub fn App::container(Self) -> @moondi.Container?
 pub fn App::delete(Self, String, async (@ctx.Context) -> @http.Response, summary? : String, description? : String, tags? : Array[String], deprecated? : Bool, operation_id? : String, status_code? : Int32, response_class? : @status.ResponseClass, responses? : Array[@endpoint.ResponseSpec], name? : String, endpoint? : @endpoint.Endpoint, security? : Array[@security.SecurityRequirement], dependencies? : Array[String], include_in_schema? : Bool, validate? : Bool, openapi_extra? : @json.Json, callbacks? : Array[@route.Route], hoops? : Array[async (@ctx.Context, async (@ctx.Context) -> @route.Reply) -> @route.Reply], regex? : String, glob? : String) -> Unit
 pub fn App::depends(Self, @di.Deps) -> Unit
 pub fn App::describe(Self, title? : String, summary? : String, api_version? : String, description? : String, terms_of_service? : String, contact? : @openapi.Contact?, license? : @openapi.License?, servers? : Array[@openapi.Server], tags? : Array[@openapi.Tag], external_docs? : @openapi.ExternalDocs?) -> Unit
@@ -315,6 +320,7 @@ pub fn App::to_asgi(Self) -> async (@spec.Scope, async () -> @spec.Event, async 
 pub fn App::trace(Self, String, async (@ctx.Context) -> @http.Response, summary? : String, description? : String, tags? : Array[String], deprecated? : Bool, operation_id? : String, status_code? : Int32, response_class? : @status.ResponseClass, responses? : Array[@endpoint.ResponseSpec], name? : String, endpoint? : @endpoint.Endpoint, security? : Array[@security.SecurityRequirement], dependencies? : Array[String], include_in_schema? : Bool, validate? : Bool, openapi_extra? : @json.Json, callbacks? : Array[@route.Route], hoops? : Array[async (@ctx.Context, async (@ctx.Context) -> @route.Reply) -> @route.Reply], regex? : String, glob? : String) -> Unit
 pub fn App::url_for(Self, String, params? : Map[String, String]) -> String?
 pub fn App::urls(Self, Array[(@route.Router) -> Unit]) -> Unit
+pub fn App::use_container(Self, @moondi.Container) -> Unit
 pub fn App::view(Self, String, &@route.View, name? : String, tags? : Array[String], security? : Array[@security.SecurityRequirement], dependencies? : Array[String], deprecated? : Bool, include_in_schema? : Bool, hoops? : Array[async (@ctx.Context, async (@ctx.Context) -> @route.Reply) -> @route.Reply]) -> Unit
 pub fn App::websocket(Self, String, async (@socket.WebSocket) -> Unit, name? : String, security? : Array[@security.SecurityRequirement], dependencies? : Array[String], regex? : String, glob? : String) -> Unit
 
@@ -465,6 +471,10 @@ pub using @status {type Writer}
 pub type WsHandler = async (@socket.WebSocket) -> Unit
 
 pub using @socket {type WsMessage}
+
+pub using @ctx {trait Extractor}
+
+pub using @status {trait IntoResponse}
 
 pub using @schema {trait ToSchema}
 

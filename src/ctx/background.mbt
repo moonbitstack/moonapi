@@ -5,8 +5,8 @@
 ///|
 /// A queue of deferred tasks. A handler adds to `ctx.background`; the app runs the queue in the
 /// order tasks were added, after the response is sent and within the same request.
-pub struct BackgroundTasks {
-  priv tasks : Array[async () -> Unit]
+struct BackgroundTasks {
+  tasks : Array[async () -> Unit]
 }
 
 ///|

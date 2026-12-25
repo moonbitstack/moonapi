@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonapi/templates"
 
 import {
@@ -15,9 +15,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Templates {
-  // private fields
-}
+type Templates
 pub fn Templates::new(@moonpug.Env, processors? : Array[(@ctx.Context) -> Map[String, @json.Json]], url_for? : (String, Map[String, String]) -> String?) -> Self
 pub fn Templates::of_engine(&@spec.TemplateEngine, processors? : Array[(@ctx.Context) -> Map[String, @json.Json]], url_for? : (String, Map[String, String]) -> String?) -> Self
 pub fn Templates::response(Self, @ctx.Context, String, context? : Map[String, @json.Json], status? : Int32, media_type? : String, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Map[String, @json.Json]]) -> @http.Response raise @spec.Refused

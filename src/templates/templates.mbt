@@ -12,10 +12,10 @@ pub type Processor = (@ctx.Context) -> Map[String, Json]
 /// first value of each `query` parameter, the `headers` and the path `params`.
 /// Given `url_for`, it also sees `url_for(name, **params)`, which resolves a named
 /// route; pass `(name, params) => app.url_for(name, params~)`.
-pub struct Templates {
-  priv engine : &@spec.TemplateEngine
-  priv processors : Array[Processor]
-  priv url_for : ((String, Map[String, String]) -> String?)?
+struct Templates {
+  engine : &@spec.TemplateEngine
+  processors : Array[Processor]
+  url_for : ((String, Map[String, String]) -> String?)?
 }
 
 ///|

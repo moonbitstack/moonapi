@@ -45,10 +45,10 @@ VIS = r"pub(?:\((?:open|all)\))?"
 RE_PUB = re.compile(
     r"^" + VIS + r"\s+(?:async\s+)?fn\s+([A-Za-z_]\w*)(?:::([A-Za-z_]\w*))?"
 )
-RE_STRUCT = re.compile(r"^" + VIS + r"\s+struct\s+([A-Za-z_]\w*)")
+RE_STRUCT = re.compile(r"^(?:" + VIS + r"\s+)?struct\s+([A-Za-z_]\w*)")
 RE_ENUM = re.compile(r"^" + VIS + r"\s+enum\s+([A-Za-z_]\w*)")
 RE_TRAIT = re.compile(r"^" + VIS + r"\s+trait\s+([A-Za-z_]\w*)")
-RE_TYPE = re.compile(r"^pub\s+type\s+([A-Za-z_]\w*)")
+RE_TYPE = re.compile(r"^(?:pub\s+)?type\s+([A-Za-z_]\w*)")
 RE_CONST = re.compile(r"^pub\s+const\s+([A-Za-z_]\w*)")
 RE_LET = re.compile(r"^pub\s+let\s+([A-Za-z_]\w*)")
 RE_USING = re.compile(r"^pub\s+using\s+@[\w.]+\s*\{\s*(?:type|fn)\s+([A-Za-z_]\w*)")
@@ -58,7 +58,7 @@ RE_PARAM = re.compile(r"^([A-Za-z_]\w*)(\?)?\s*:\s*(.+)$")
 # --------------------------------------------------------------------------- #
 # mbti parsing
 # --------------------------------------------------------------------------- #
-RE_ITEM_START = re.compile(r"^" + VIS + r"\s")
+RE_ITEM_START = re.compile(r"^(?:" + VIS + r"\s|type\s+[A-Za-z_]\w*(?:\[[^\]]*\])?\s*$)")
 
 
 def split_items(text: str):
