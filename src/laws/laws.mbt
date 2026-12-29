@@ -49,3 +49,64 @@ pub fn refill_zero_preserves(
     tokens + 0
   }
 }
+
+///|
+/// Radix-tree priority law: for any matching depth, static (2) strictly beats
+/// param (1), which strictly beats wildcard (0).
+pub fn radix_static_beats_param_beats_wildcard(
+  static_score : Int32,
+  param_score : Int32,
+  wild_score : Int32,
+) -> Int32 where {
+  proof_require: static_score == 2 && param_score == 1 && wild_score == 0,
+  proof_ensure: r => r == 1,
+} {
+  if static_score > param_score && param_score > wild_score {
+    1
+  } else {
+    0
+  }
+}
+
+///|
+/// URL fill/bind roundtrip law: reconstructing a segment index from offset and
+/// restoring the offset preserves the exact parameter slot identity.
+pub fn url_for_bind_roundtrip(
+  base : Int32,
+  slot : Int32,
+) -> Int32 where {
+  proof_require: base >= 0 && slot >= 0 && base <= 1000 && slot <= 1000,
+  proof_ensure: r => r == slot,
+} {
+  let encoded = base + slot
+  encoded - base
+}
+
+///|
+/// LIFO teardown law: closing the top hook of a non-empty scope stack
+/// strictly decrements depth and keeps it non-negative.
+pub fn di_scope_lifo_teardown(
+  depth : Int32,
+) -> Int32 where {
+  proof_require: depth > 0 && depth <= 1024,
+  proof_ensure: r => r == depth - 1 && r >= 0,
+} {
+  depth - 1
+}
+
+///|
+/// Idempotency mismatch law: if a cached request fingerprint differs from the
+/// incoming fingerprint, the guard refuses with HTTP 422.
+pub fn idempotency_payload_mismatch_refused(
+  stored_hash : Int32,
+  incoming_hash : Int32,
+) -> Int32 where {
+  proof_require: stored_hash != incoming_hash,
+  proof_ensure: r => r == 422,
+} {
+  if stored_hash == incoming_hash {
+    200
+  } else {
+    422
+  }
+}

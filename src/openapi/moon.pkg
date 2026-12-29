@@ -1,4 +1,8 @@
 // The OpenAPI document: its info block and how routes become operations.
 import {
+  "moonbitstack/moonapi/endpoint",
+  "moonbitstack/moonapi/route",
+  "moonbitstack/moonapi/schema",
+  "moonbitstack/moonapi/security",
   "moonbitstack/moonjson",
 }

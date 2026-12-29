@@ -1,0 +1,16 @@
+import {
+  "moonbitstack/moonapi/ctx",
+  "moonbitstack/moonapi/route",
+  "moonbitstack/moonapi/status",
+  "moonbitstack/moonasgi",
+  "moonbitstack/mooncrypt/hash/sha2",
+  "moonbitstack/moonkart",
+  "moonbitstack/moonkart/concurrent",
+  "moonbitstack/moonward",
+  "moonbitstack/moonzip/gzip",
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "moonbitlang/async",
+} for "wbtest"

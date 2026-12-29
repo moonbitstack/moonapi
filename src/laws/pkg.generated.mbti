@@ -4,11 +4,19 @@ package "moonbitstack/moonapi/laws"
 // Values
 pub fn clamp_route_depth(Int32) -> Int32
 
+pub fn di_scope_lifo_teardown(Int32) -> Int32
+
+pub fn idempotency_payload_mismatch_refused(Int32, Int32) -> Int32
+
+pub fn radix_static_beats_param_beats_wildcard(Int32, Int32, Int32) -> Int32
+
 pub fn refill_tokens(Int32, Int32, Int32) -> Int32
 
 pub fn refill_zero_preserves(Int32, Int32) -> Int32
 
 pub fn route_priority(Int32, Int32) -> Int32
+
+pub fn url_for_bind_roundtrip(Int32, Int32) -> Int32
 
 // Errors
 

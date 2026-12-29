@@ -4,9 +4,16 @@ package "moonbitstack/moonapi/openapi"
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moonapi/route",
+  "moonbitstack/moonapi/schema",
+  "moonbitstack/moonapi/security",
 }
 
 // Values
+pub fn emit(Array[(String, @route.Route)], Array[@route.Route], Array[@security.DeclaredScheme], ApiInfo, version? : @schema.OpenApiVersion) -> @json.Json
+
+pub fn emit_json(Array[(String, @route.Route)], Array[@route.Route], Array[@security.DeclaredScheme], ApiInfo, version? : @schema.OpenApiVersion) -> String
+
 pub let redoc_js : String
 
 pub fn redoc_ui(spec_url? : String, title? : String, js_url? : String, telemetry? : Bool, theme? : Theme) -> String

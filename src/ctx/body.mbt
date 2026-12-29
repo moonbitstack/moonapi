@@ -34,7 +34,7 @@ pub fn[T : @json.FromJson] Context::body_validated(
   if raw == "" {
     return Err([@schema.ValidationError::missing(["body"])])
   }
-  let j = @moonjson.loads(raw[:], @moonjson.strict) catch {
+  let j = @moonjson.loads(raw[:], flavor=@moonjson.strict) catch {
     _ =>
       return Err([
         @schema.ValidationError::type_error(

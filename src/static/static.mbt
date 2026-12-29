@@ -76,6 +76,7 @@ pub fn serve(
       Http(hs) => send_response(send, answer(source, hs, html, ranges))
       // Nothing here speaks WebSocket; declining the handshake is a 403.
       WebSocket(_) => send(WebSocketClose(code=1000, reason=""))
+      WebTransport(_) => ()
       Lifespan(_) => ()
     }
   }

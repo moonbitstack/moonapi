@@ -2,20 +2,48 @@
 package "moonbitstack/moonapi/exceptions"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "moonbitstack/moonapi/ctx",
   "moonbitstack/moonasgi/http",
+  "moonbitstack/moonward",
 }
 
 // Values
 pub fn http_error(Int32, String, headers? : Array[(String, String)]) -> HttpException
 
+pub fn prefers_problem_json(String) -> Bool
+
 // Errors
 pub(all) suberror HttpException {
   HttpException(status~ : Int32, detail~ : @json.Json, headers~ : Array[(String, String)])
 }
+pub fn HttpException::error_class(Self) -> @moonward.ErrorClass
+pub impl @moonward.ErrorClassified for HttpException
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ProblemDetails {
+  type_ : String
+  title : String
+  status : Int32
+  detail : String
+  instance : String
+  errors : Array[ProblemIssue]
+}
+pub fn ProblemDetails::error_class(Self) -> @moonward.ErrorClass
+pub fn ProblemDetails::new(Int32, String, detail? : String, type_? : String, instance? : String, errors? : Array[ProblemIssue]) -> Self
+pub fn ProblemDetails::to_json(Self) -> @json.Json
+pub fn ProblemDetails::to_response(Self, headers? : Array[(String, String)]) -> @http.Response
+pub impl @moonward.ErrorClassified for ProblemDetails
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProblemIssue {
+  loc : Array[String]
+  msg : String
+  kind : String
+}
+pub fn ProblemIssue::to_json(Self) -> @json.Json
 
 // Type aliases
 pub type ExceptionHandler = (@ctx.Context, Error) -> @http.Response?

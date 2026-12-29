@@ -111,7 +111,9 @@ test "file_response sends a non-ASCII filename as filename*" {
   // Non-ASCII is UTF-8 percent-encoded, the only form the header can carry.
   assert_eq(
     file_response(b"", filename="笔记.txt").header("content-disposition"),
-    Some("attachment; filename*=utf-8''%E7%AC%94%E8%AE%B0.txt"),
+    Some(
+      "attachment; filename=\"__.txt\"; filename*=utf-8''%E7%AC%94%E8%AE%B0.txt",
+    ),
   )
 }
 

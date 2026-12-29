@@ -18,17 +18,18 @@ import {
   "moonbitstack/moonapi/openapi",
   "moonbitstack/moonasgi",
   "moonbitstack/moonasgi/mid",
-  "moonbitstack/moonasgi/testing",
   "moonbitstack/moonhttp/method",
   "moonbitstack/moonjson",
   "moonbitstack/moonkart",
   "moonbitstack/moonkart/concurrent",
+  "moonbitstack/moonknob",
   "moonbitlang/async",
   "moonbitlang/async/cond_var",
   "moonbitlang/core/encoding/utf8",
 }
 
 import {
+  "moonbitstack/moonasgi/testing",
   "moonbitstack/moonzip/gzip",
   "moonbitlang/core/json",
   "moonbitstack/moonhttp/sse",

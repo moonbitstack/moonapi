@@ -39,8 +39,11 @@ fn spec(name : String, kind : String) -> @attr.Spec {
   let base = if kind == "route" { base.positional("method", Str) } else { base }
   let base = base.positional("path", Str)
   let base = base.optional("regex", Str).optional("glob", Str)
-  if kind == "websocket" {
+  if kind == "websocket" || kind == "ws" {
     return base.optional("name", Str).many("dependencies", Str)
+  }
+  if kind == "use" || kind == "group" || kind == "view" || kind == "wt" {
+    return base.optional("name", Str)
   }
   base
   .optional("summary", Str)
@@ -160,7 +163,7 @@ fn statement(
   guard! @attr.name_of(attr) is Some(name)
   let kind = name[target.length() + 1:].to_owned()
   let verb = match kind {
-    "get" => Some(@method.Get)
+    "get" | "sse" => Some(@method.Get)
     "post" => Some(Post)
     "put" => Some(Put)
     "patch" => Some(Patch)
@@ -168,13 +171,13 @@ fn statement(
     "head" => Some(Head)
     "options" => Some(Options)
     "trace" => Some(Trace)
-    "route" | "websocket" => None
+    "route" | "websocket" | "ws" | "use" | "group" | "view" | "wt" => None
     _ => fail("\{where_}: `#\{name}` is not a route annotation")
   }
   let args = spec(name, kind).bind(attr)
   guard! args.str("path") is Some(path)
   let path = @quote.string(path).to_string()
-  if kind == "websocket" {
+  if kind == "websocket" || kind == "ws" {
     let parts = [path, "ws => \{handler}(ws)"]
     if args.str("name") is Some(v) {
       parts.push("name=" + @quote.string(v).to_string())
@@ -186,6 +189,18 @@ fn statement(
     parts.push_iter(matchers(args).iter())
     return "\{target}.websocket(\{parts.join(", ")})"
   }
+  if kind == "use" {
+    return "\{target}.hoop(\{handler}())"
+  }
+  if kind == "group" {
+    return "\{target}.include_router(\{handler}(), prefix=\{path})"
+  }
+  if kind == "view" {
+    return "\{target}.view(\{path}, \{handler}())"
+  }
+  if kind == "wt" {
+    return "\{target}.websocket(\{path}, ws => \{handler}(ws))"
+  }
   let m = match verb {
     Some(m) => m
     None => {
@@ -195,7 +210,7 @@ fn statement(
       }
     }
   }
-  let call = if returns is Some(t) && t.contains("Stream") {
+  let call = if kind == "sse" || (returns is Some(t) && t.contains("Stream")) {
     "route_stream"
   } else {
     "route"

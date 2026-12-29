@@ -19,7 +19,9 @@ pub fn Directory::new(
 
 ///|
 pub impl Source for Directory with fn read(self, path) {
-  let full = self.root + "/" + path
+  let jail = @path.Jail::new(self.root) catch { _ => return None }
+  let resolved = jail.resolve(path) catch { _ => return None }
+  let full = resolved.to_native_string()
   let kind = @fs.kind(full) catch { _ => return None }
   guard kind is Regular else { return None }
   if !self.follow_symlink {

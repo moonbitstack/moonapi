@@ -2,10 +2,14 @@
 package "moonbitstack/moonapi/security"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "moonbitstack/moonapi/ctx",
   "moonbitstack/moonasgi/http",
+  "moonbitstack/mooncred/dpop",
   "moonbitstack/mooncred/jwt",
+  "moonbitstack/mooncred/webauthn",
+  "moonbitstack/mooncrypt/spec",
   "moonbitstack/moonknob",
 }
 
@@ -14,9 +18,19 @@ pub fn anonymous() -> AuthenticatedUser
 
 pub fn create_access_token(String, String, Int64, scopes? : Array[String], expires_in_secs? : Int64, extra? : Map[String, @json.Json], wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Map[String, @json.Json]]) -> String
 
+pub fn dpop_access_token_hash(StringView) -> String
+
+pub fn encode_passkey_challenge(BytesView) -> String
+
+pub fn extract_dpop_header(@ctx.Context) -> String?
+
 pub fn forbidden(String) -> @http.Response
 
 pub fn hs256(String) -> @jwt.Keyed
+
+pub fn parse_oidc_metadata(@json.Json) -> OidcMetadata?
+
+pub fn pkce_s256_challenge(String) -> String
 
 pub fn refuse(Bool, () -> @http.Response) -> Result[AuthenticatedUser, @http.Response]
 
@@ -25,6 +39,14 @@ pub fn token_response(String) -> @http.Response
 pub fn unauthorized(String, challenge? : String) -> @http.Response
 
 pub fn verify_bearer(@ctx.Context, String, SecurityScopes, Int64, Bool) -> Result[AuthenticatedUser, @http.Response]
+
+pub fn verify_dpop_proof(StringView, htm~ : String, htu~ : String, alg~ : @jwt.Alg, verifier~ : &@spec.Verifier, now~ : Int64, max_age? : Int64, expected_jkt? : String, access_token? : String, expected_nonce? : String, replay? : &@jwt.ReplayStore) -> Result[@dpop.DpopProof, @http.Response]
+
+pub fn verify_passkey_assertion(BytesView, BytesView, BytesView, challenge~ : StringView, verifier~ : &@spec.Verifier, policy~ : @webauthn.AssertionPolicy) -> Result[@webauthn.AuthenticatorData, @http.Response]
+
+pub fn verify_passkey_registration(BytesView, BytesView, challenge~ : StringView, policy~ : @webauthn.RegistrationPolicy) -> Result[@webauthn.AuthenticatorData, @http.Response]
+
+pub fn verify_pkce_s256(String, String) -> Bool
 
 // Errors
 
@@ -63,6 +85,14 @@ pub struct BasicAuth {
 pub fn BasicAuth::challenge(Self) -> String
 pub fn BasicAuth::new((@ctx.HttpBasicCredentials) -> Bool, realm? : String) -> Self
 
+pub struct CsrfGuard {
+  cookie_name : String
+  header_name : String
+}
+pub fn CsrfGuard::check(Self, @ctx.Context) -> @http.Response?
+pub fn CsrfGuard::new(cookie_name? : String, header_name? : String) -> Self
+pub fn CsrfGuard::sign(Self, BytesView, String) -> String
+
 pub(all) struct DeclaredScheme {
   name : String
   kind : SecurityScheme
@@ -75,6 +105,14 @@ pub struct DigestAuth {
 }
 pub fn DigestAuth::challenge(Self) -> String
 pub fn DigestAuth::new((String) -> Bool, realm? : String) -> Self
+
+pub struct EncryptedSession {
+  keys : Array[Bytes]
+  aad : Bytes
+}
+pub fn EncryptedSession::new(Array[Bytes], aad? : Bytes) -> Self
+pub fn EncryptedSession::open(Self, StringView) -> Bytes?
+pub fn EncryptedSession::seal(Self, BytesView, BytesView) -> String?
 
 pub struct OAuth2CodeBearer {
   authorization_url : String
@@ -92,6 +130,14 @@ pub(all) struct OAuth2PasswordBearer {
 pub fn OAuth2PasswordBearer::authenticate(Self, @ctx.Context, Int64, scopes? : Array[String]) -> Result[AuthenticatedUser, @http.Response]
 pub fn OAuth2PasswordBearer::new(String, String) -> Self
 pub fn OAuth2PasswordBearer::scheme(Self, scopes? : Array[(String, String)]) -> SecurityScheme
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OidcMetadata {
+  issuer : String
+  authorization_endpoint : String
+  token_endpoint : String
+  jwks_uri : String
+}
 
 #derive(Eq)
 pub(all) struct SecurityRequirement {

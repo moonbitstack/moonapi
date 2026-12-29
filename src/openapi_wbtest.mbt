@@ -994,7 +994,7 @@ test "openapi: every document reads back unchanged" {
   for version in versions {
     let written = app.openapi(version~)
     let text = app.openapi_json(version~)
-    let back = @moonjson.loads(text[:], @moonjson.strict) catch {
+    let back = @moonjson.loads(text[:], flavor=@moonjson.strict) catch {
       e => abort("moonapi: the document is not JSON: " + e.message())
     }
     assert_eq(@moonjson.dumps(back), @moonjson.dumps(written))

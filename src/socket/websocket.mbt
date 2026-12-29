@@ -142,7 +142,7 @@ pub async fn WebSocket::receive_bytes(self : WebSocket) -> Bytes {
 /// peer's.
 pub async fn WebSocket::receive_json(self : WebSocket) -> Json {
   let text = self.receive_text()
-  @moonjson.loads(text[:], @moonjson.strict) catch {
+  @moonjson.loads(text[:], flavor=@moonjson.strict) catch {
     _ => abort("moonapi: a WebSocket text message is not JSON")
   }
 }

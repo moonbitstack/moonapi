@@ -41,6 +41,25 @@ pub async fn WebSocket::send_bytes(Self, Bytes) -> Unit
 pub async fn WebSocket::send_json(Self, @json.Json) -> Unit
 pub async fn WebSocket::send_text(Self, String) -> Unit
 
+pub struct WebTransportSession {
+  scope : @spec.WebTransportScope
+  receive : async () -> @spec.Event
+  send : async (@spec.Event) -> Unit
+  params : Map[String, String]
+  mut accepted : Bool
+  mut closed : Bool
+}
+pub async fn WebTransportSession::accept(Self) -> Unit
+pub async fn WebTransportSession::close(Self, error_code? : Int32, reason? : String) -> Unit
+pub async fn WebTransportSession::deny(Self, Int32, reason? : String) -> Unit
+pub fn WebTransportSession::header(Self, String) -> String?
+pub fn WebTransportSession::is_accepted(Self) -> Bool
+pub fn WebTransportSession::is_closed(Self) -> Bool
+pub fn WebTransportSession::new(@spec.WebTransportScope, async () -> @spec.Event, async (@spec.Event) -> Unit, params? : Map[String, String]) -> Self
+pub fn WebTransportSession::param(Self, String) -> String?
+pub fn WebTransportSession::path(Self) -> String
+pub async fn WebTransportSession::send_datagram(Self, Bytes) -> Unit
+
 #derive(Eq, @debug.Debug)
 pub(all) enum WsMessage {
   WsText(String)
@@ -52,5 +71,7 @@ pub fn WsMessage::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 pub type WsHandler = async (WebSocket) -> Unit
+
+pub type WtHandler = async (WebTransportSession) -> Unit
 
 // Traits

@@ -6,6 +6,7 @@ import {
   "moonbitstack/moonhttp/conditional",
   "moonbitstack/moonmime",
   "moonbitstack/moondate",
+  "moonbitstack/moonglob/path",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/async/fs",
   "moonbitlang/async/io",

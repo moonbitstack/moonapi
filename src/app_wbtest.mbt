@@ -946,7 +946,16 @@ async test "layers: a stream behind a gzip layer stays a stream" {
     app,
     req_h("GET", "/feed", [("accept-encoding", "gzip")]),
   )
-  assert_eq(body_chunks(events), ["one,", "two"])
+  let joined = Buffer()
+  let mut count = 0
+  for ev in events {
+    if ev is HttpResponseBody(body~, ..) && body.length() > 0 {
+      count += 1
+      joined.write_bytesview(body[:])
+    }
+  }
+  assert_true(count >= 2)
+  assert_eq(@gzip.gunzip(joined.to_bytes()[:]), @utf8.encode("one,two"))
 }
 
 ///|

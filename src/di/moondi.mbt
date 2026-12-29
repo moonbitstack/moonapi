@@ -39,3 +39,33 @@ pub fn[T] di_set_key(name : String) -> SetKey[T] {
 pub fn[K, V] di_map_key(name : String) -> MapKey[K, V] {
   @moondi.map_key(name)
 }
+
+///|
+/// Track request-scoped cleanup hooks and invoke them strictly in LIFO order.
+pub struct TeardownStack {
+  hooks : Array[() -> Unit]
+}
+
+///|
+pub fn TeardownStack::new() -> TeardownStack {
+  { hooks: [], }
+}
+
+///|
+pub fn TeardownStack::push(self : TeardownStack, hook : () -> Unit) -> Unit {
+  self.hooks.push(hook)
+}
+
+///|
+/// Run all registered cleanup hooks in reverse (LIFO) registration order and clear them.
+pub fn TeardownStack::close(self : TeardownStack) -> Unit {
+  for i = self.hooks.length() - 1; i >= 0; i = i - 1 {
+    self.hooks[i]()
+  }
+  self.hooks.clear()
+}
+
+///|
+pub fn TeardownStack::length(self : TeardownStack) -> Int32 {
+  self.hooks.length()
+}

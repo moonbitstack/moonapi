@@ -1,0 +1,24 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonapi/otel"
+
+import {
+  "moonbitstack/moontel/propagate",
+}
+
+// Values
+pub fn start_route_trace(String, String, Array[(String, String)]) -> RouteTrace
+
+// Errors
+
+// Types and methods
+pub(all) struct RouteTrace {
+  route_template : String
+  http_method : String
+  extracted : @propagate.Extracted
+}
+pub fn RouteTrace::inject(Self, Array[(String, String)]) -> Array[(String, String)]
+pub fn RouteTrace::span_name(Self) -> String
+
+// Type aliases
+
+// Traits

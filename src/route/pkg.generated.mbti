@@ -16,19 +16,28 @@ import {
 }
 
 // Values
+pub fn extract_api_version(String, String?) -> Int32?
+
 pub fn group(String, Array[(Router) -> Unit], tags? : Array[String], security? : Array[@security.SecurityRequirement], dependencies? : Array[String], hoops? : Array[async (@ctx.Context, async (@ctx.Context) -> Reply) -> Reply]) -> (Router) -> Unit
 
 pub fn join_prefix(String, String) -> String
 
+pub fn match_host(String, String) -> Bool
+
 pub fn path(String, async (@ctx.Context) -> @http.Response, methods? : Array[@method.Method], name? : String) -> (Router) -> Unit
 
 pub fn segments(String) -> Array[String]
+
+pub fn version_prefix(Int32) -> String
 
 pub fn view(String, &View, name? : String) -> (Router) -> Unit
 
 pub fn websocket(String, async (@socket.WebSocket) -> Unit, name? : String) -> (Router) -> Unit
 
 // Errors
+pub(all) suberror RadixConflict {
+  RadixConflict(String)
+}
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -82,6 +91,15 @@ pub(all) enum Piece {
 pub fn Piece::equal(Self, Self) -> Bool
 pub fn Piece::not_equal(Self, Self) -> Bool
 pub fn Piece::to_repr(Self) -> @debug.Repr
+
+type RadixNode[T]
+
+pub struct RadixTree[T] {
+  root : RadixNode[T]
+}
+pub fn[T] RadixTree::insert(Self[T], String, T) -> Unit raise RadixConflict
+pub fn[T] RadixTree::lookup(Self[T], String) -> (T, Map[String, String])?
+pub fn[T] RadixTree::new() -> Self[T]
 
 pub(all) enum Reply {
   Buffered(@http.Response)
@@ -139,9 +157,17 @@ pub fn Router::route_stream(Self, @method.Method, String, async (@ctx.Context) -
 pub fn Router::stream(Self, String, async (@ctx.Context) -> @status.Stream, summary? : String, description? : String, tags? : Array[String], deprecated? : Bool, operation_id? : String, status_code? : Int32, response_class? : @status.ResponseClass, responses? : Array[@endpoint.ResponseSpec], name? : String, endpoint? : @endpoint.Endpoint, security? : Array[@security.SecurityRequirement], dependencies? : Array[String], include_in_schema? : Bool, validate? : Bool, openapi_extra? : @json.Json, callbacks? : Array[Route], hoops? : Array[async (@ctx.Context, async (@ctx.Context) -> Reply) -> Reply], regex? : String, glob? : String) -> Unit
 pub fn Router::to_asgi(Self, redirect_slashes? : Bool) -> async (@spec.Scope, async () -> @spec.Event, async (@spec.Event) -> Unit) -> Unit
 pub fn Router::trace(Self, String, async (@ctx.Context) -> @http.Response, summary? : String, description? : String, tags? : Array[String], deprecated? : Bool, operation_id? : String, status_code? : Int32, response_class? : @status.ResponseClass, responses? : Array[@endpoint.ResponseSpec], name? : String, endpoint? : @endpoint.Endpoint, security? : Array[@security.SecurityRequirement], dependencies? : Array[String], include_in_schema? : Bool, validate? : Bool, openapi_extra? : @json.Json, callbacks? : Array[Route], hoops? : Array[async (@ctx.Context, async (@ctx.Context) -> Reply) -> Reply], regex? : String, glob? : String) -> Unit
+pub fn Router::url_for(Self, String, params? : Map[String, String]) -> String?
 pub fn Router::urls(Self, Array[(Self) -> Unit]) -> Unit
 pub fn Router::view(Self, String, &View, name? : String, tags? : Array[String], security? : Array[@security.SecurityRequirement], dependencies? : Array[String], deprecated? : Bool, include_in_schema? : Bool, hoops? : Array[async (@ctx.Context, async (@ctx.Context) -> Reply) -> Reply]) -> Unit
 pub fn Router::websocket(Self, String, async (@socket.WebSocket) -> Unit, name? : String, security? : Array[@security.SecurityRequirement], dependencies? : Array[String], regex? : String, glob? : String) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SegKind {
+  Static(String)
+  Param(name~ : String, convertor~ : Convertor)
+  Wildcard(name~ : String)
+}
 
 pub(all) struct WsRoute {
   path : String

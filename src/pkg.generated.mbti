@@ -192,6 +192,8 @@ pub fn data_response(String, filename? : String, status? : Int32, inline? : Bool
 
 pub fn data_url(Bytes, media_type? : String) -> String
 
+pub fn default_security_headers() -> Array[(String, String)]
+
 pub fn delete_cookie(@http.Response, String, path? : String?, domain? : String, secure? : Bool, http_only? : Bool, same_site? : @cookie.SameSite?) -> @http.Response
 
 pub let docs : Docs
@@ -324,6 +326,17 @@ pub fn App::use_container(Self, @moondi.Container) -> Unit
 pub fn App::view(Self, String, &@route.View, name? : String, tags? : Array[String], security? : Array[@security.SecurityRequirement], dependencies? : Array[String], deprecated? : Bool, include_in_schema? : Bool, hoops? : Array[async (@ctx.Context, async (@ctx.Context) -> @route.Reply) -> @route.Reply]) -> Unit
 pub fn App::websocket(Self, String, async (@socket.WebSocket) -> Unit, name? : String, security? : Array[@security.SecurityRequirement], dependencies? : Array[String], regex? : String, glob? : String) -> Unit
 
+#derive(Eq, @debug.Debug)
+pub(all) struct AppConfig {
+  redirect_slashes : Bool
+  error_format : ErrorFormat
+  max_body_bytes : Int32
+  strict_content_type : Bool
+  secure_headers : Bool
+}
+pub fn AppConfig::default() -> Self
+pub fn AppConfig::resolve(preset? : Self, base? : Self, redirect_slashes? : Bool, error_format? : ErrorFormat, max_body_bytes? : Int32, strict_content_type? : Bool, secure_headers? : Bool, wins? : @moonknob.Wins) -> Self
+
 pub(all) struct Docs {
   openapi_url : String?
   docs_url : String?
@@ -336,6 +349,12 @@ pub(all) struct Docs {
   init_oauth : @json.Json?
   ui_extra : Map[String, @json.Json]?
   root_path_in_servers : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ErrorFormat {
+  Detail
+  Problem
 }
 
 type Mount

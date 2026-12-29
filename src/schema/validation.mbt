@@ -56,19 +56,23 @@ pub fn parse_int(s : String) -> Int32 raise Refused {
   if i >= n {
     raise Refused("missing integer digits")
   }
-  let mut acc = 0
+  let mut acc : Int64 = 0L
+  let limit : Int64 = if neg { 2147483648L } else { 2147483647L }
   while i < n {
     let c = s[i].to_int()
     if c < 0x30 || c > 0x39 {
       raise Refused("invalid digit in integer")
     }
-    acc = acc * 10 + (c - 0x30)
+    acc = acc * 10L + (c - 0x30).to_int64()
+    if acc > limit {
+      raise Refused("integer overflow")
+    }
     i = i + 1
   }
   if neg {
-    -acc
+    (-acc).to_int()
   } else {
-    acc
+    acc.to_int()
   }
 }
 

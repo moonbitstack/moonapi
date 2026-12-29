@@ -70,6 +70,14 @@ pub struct Scope[V] {
 pub fn[V] Scope::close(Self[V], failure? : Error) -> Unit
 pub fn[V] Scope::get(Self[V], String) -> V?
 
+pub struct TeardownStack {
+  hooks : Array[() -> Unit]
+}
+pub fn TeardownStack::close(Self) -> Unit
+pub fn TeardownStack::length(Self) -> Int32
+pub fn TeardownStack::new() -> Self
+pub fn TeardownStack::push(Self, () -> Unit) -> Unit
+
 // Type aliases
 pub using @moondi {type Key}
 

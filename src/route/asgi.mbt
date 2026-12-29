@@ -259,6 +259,7 @@ pub fn Router::to_asgi(
         }
         send(WebSocketClose(code=1000, reason=""))
       }
+      WebTransport(_) => ()
       Lifespan(_) =>
         for ;; {
           match receive() {
