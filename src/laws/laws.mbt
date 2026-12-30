@@ -110,3 +110,50 @@ pub fn idempotency_payload_mismatch_refused(
     422
   }
 }
+
+///|
+/// HTTP status class law: every standard status code in 100..599 maps to a
+/// class digit strictly in 1..5.
+pub fn http_status_class_bounds(
+  code : Int32,
+) -> Int32 where {
+  proof_require: code >= 100 && code <= 599,
+  proof_ensure: r => r >= 1 && r <= 5,
+} {
+  code / 100
+}
+
+///|
+/// Route specificity law: replacing one parameter segment with a static segment
+/// at the same total depth strictly increases `route_priority` by 101.
+pub fn route_static_dominates_param(
+  static_segs : Int32,
+  param_segs : Int32,
+) -> Int32 where {
+  proof_require: static_segs >= 0 &&
+  param_segs >= 1 &&
+  static_segs <= 32 &&
+  param_segs <= 32,
+  proof_ensure: r => r == 101,
+} {
+  (static_segs + 1) * 100 - (param_segs - 1) - (static_segs * 100 - param_segs)
+}
+
+///|
+/// Retry-After clamp law: bounding a retry delay into `[0, max_wait]` always
+/// yields a non-negative delay no larger than `max_wait`.
+pub fn retry_delay_clamped(
+  delay : Int32,
+  max_wait : Int32,
+) -> Int32 where {
+  proof_require: max_wait >= 0,
+  proof_ensure: r => r >= 0 && r <= max_wait,
+} {
+  if delay < 0 {
+    0
+  } else if delay > max_wait {
+    max_wait
+  } else {
+    delay
+  }
+}

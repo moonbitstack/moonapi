@@ -232,3 +232,92 @@ test "an escape in an annotation comes out as the same escape" {
     #|}
   assert_true(generate(source).contains("(?P<id>\\\\d+)"))
 }
+
+///|
+test "typed extractor parameters generate static 422 checks" {
+  let source =
+    #|#app.post("/users/{id}")
+    #|fn update_user(id : @moonapi.Path[String], page : @moonapi.Query[String], token : @moonapi.Header[String], body : @moonapi.JsonBody[Json]) -> @moonasgi.Response {
+    #|  ignore((id, page, token, body))
+    #|  @moonapi.text(200, "ok")
+    #|}
+  let code = generate(source)
+  assert_true(code.contains("ctx.extract_path(\"id\")"))
+  assert_true(code.contains("ctx.extract_query(\"page\")"))
+  assert_true(code.contains("ctx.extract_header(\"token\")"))
+  assert_true(code.contains("ctx.extract_json()"))
+  assert_true(
+    code.contains("@moonapi.json(422, @moonapi.validation_error_body(e))"),
+  )
+  assert_true(code.contains("update_user(_p0, _p1, _p2, _p3)"))
+}
+
+///|
+test "shorthand ws, sse, use, group, view and wt annotations emit expected calls" {
+  let source =
+    #|#app.ws("/live")
+    #|async fn live(ws : @moonapi.WebSocket) -> Unit {
+    #|  ignore(ws)
+    #|}
+    #|
+    #|#app.sse("/events")
+    #|fn events(ctx : @moonapi.Context) -> @moonapi.Stream {
+    #|  ignore(ctx)
+    #|  abort("")
+    #|}
+    #|
+    #|#app.use("/api")
+    #|fn auth_hoop() -> Unit {
+    #|  ()
+    #|}
+    #|
+    #|#app.group("/v1")
+    #|fn v1_router() -> Unit {
+    #|  ()
+    #|}
+    #|
+    #|#app.view("/items")
+    #|fn items_view() -> Unit {
+    #|  ()
+    #|}
+    #|
+    #|#app.wt("/wt")
+    #|async fn wt_handler(ws : @moonapi.WebSocket) -> Unit {
+    #|  ignore(ws)
+    #|}
+  let code = generate(source)
+  assert_true(code.contains("app.websocket(\"/live\", ws => live(ws))"))
+  assert_true(
+    code.contains("app.route_stream(Get, \"/events\", ctx => events(ctx))"),
+  )
+  assert_true(code.contains("app.hoop(auth_hoop())"))
+  assert_true(code.contains("app.include_router(v1_router(), prefix=\"/v1\")"))
+  assert_true(code.contains("app.view(\"/items\", items_view())"))
+  assert_true(code.contains("app.websocket(\"/wt\", ws => wt_handler(ws))"))
+}
+
+///|
+test "classify_param strips package prefixes and flags optional types" {
+  let p_path = classify_param({
+    name: Some("id"),
+    ty: Some("@moonapi.Path[String]"),
+    pass: Positional,
+  })
+  assert_true(p_path.kind is Path)
+  assert_false(p_path.optional)
+  let p_opt = classify_param({
+    name: Some("q"),
+    ty: Some("@ctx.Query[String]?"),
+    pass: Optional,
+  })
+  assert_true(p_opt.kind is Query)
+  assert_true(p_opt.optional)
+  let p_ctx = classify_param({
+    name: Some("ctx"),
+    ty: Some("@moonapi.Context"),
+    pass: Positional,
+  })
+  assert_true(p_ctx.kind is Context)
+  assert_true(is_stream_return(Some("@moonapi.Stream")))
+  assert_false(is_stream_return(Some("@moonasgi.Response")))
+}

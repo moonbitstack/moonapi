@@ -155,7 +155,7 @@ fn statement(
   target : String,
   attr : @attribute.Attribute,
   handler : String,
-  params : Int32,
+  params : Array[@gen.Param],
   returns : String?,
   file : String,
 ) -> String raise {
@@ -210,18 +210,14 @@ fn statement(
       }
     }
   }
-  let call = if kind == "sse" || (returns is Some(t) && t.contains("Stream")) {
+  let call = if kind == "sse" || is_stream_return(returns) {
     "route_stream"
   } else {
     "route"
   }
   // Through a closure: a handler is async, and a named function that is not
   // async is only taken where one is expected inside a closure.
-  let wrapped = if params == 2 {
-    "ctx => \{handler}(ctx, ctx.background)"
-  } else {
-    "ctx => \{handler}(ctx)"
-  }
+  let wrapped = wrap_handler(handler, params, returns)
   let parts = [ctor(m), path, wrapped, ..options(args, where_)]
   "\{target}.\{call}(\{parts.join(", ")})"
 }
@@ -243,9 +239,7 @@ impl @gen.Generator for Routes with fn generate(_, decls) {
         fail("\{at(first, file)}: `#\{target}.*` goes on a free function")
       }
       for attr in found {
-        lines[target].push(
-          statement(target, attr, name, params.length(), returns, file),
-        )
+        lines[target].push(statement(target, attr, name, params, returns, file))
       }
     }
   }

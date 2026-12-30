@@ -30,7 +30,7 @@
 <a href="#pkg-di"><span class="at">@</span>di<span class="cnt">20</span></a>
 <a href="#pkg-endpoint"><span class="at">@</span>endpoint<span class="cnt">24</span></a>
 <a href="#pkg-exceptions"><span class="at">@</span>exceptions<span class="cnt">11</span></a>
-<a href="#pkg-laws"><span class="at">@</span>laws<span class="cnt">8</span></a>
+<a href="#pkg-laws"><span class="at">@</span>laws<span class="cnt">11</span></a>
 <a href="#pkg-openapi"><span class="at">@</span>openapi<span class="cnt">36</span></a>
 <a href="#pkg-otel"><span class="at">@</span>otel<span class="cnt">4</span></a>
 <a href="#pkg-policy"><span class="at">@</span>policy<span class="cnt">19</span></a>
@@ -2469,7 +2469,7 @@
 <section class="api-item" id="di-Container">
   <span class="kind kind-struct">struct</span>
   <pre class="sig"><code>pub(all) struct Container[V] { providers : Map[String, Provider[V]] overrides : Map[String, Provider[V]] }</code></pre>
-  <p class="doc">The provider registry: <code>key -&gt; Provider</code>, plus a separate <code>overrides</code> map that shadows it. Overrides are <code>app.dependency_overrides</code> — a test swaps a real dependency (a live DB session) for a fake without touching the routes. A registered override always wins over the base provider.</p>
+  <p class="doc">Legacy string-keyed provider registry with override shadowing.</p>
   
   <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>providers</td><td><code>Map[String, Provider[V]]</code></td></tr><tr><td class='pname'>overrides</td><td><code>Map[String, Provider[V]]</code></td></tr></tbody></table>
 </section>
@@ -2477,7 +2477,7 @@
 <section class="api-item" id="di-Container">
   <span class="kind kind-using">re-export</span>
   <pre class="sig"><code>pub using @moondi {type Container as TypedContainer}</code></pre>
-  <p class="doc">The provider registry: <code>key -&gt; Provider</code>, plus a separate <code>overrides</code> map that shadows it. Overrides are <code>app.dependency_overrides</code> — a test swaps a real dependency (a live DB session) for a fake without touching the routes. A registered override always wins over the base provider.</p>
+  <p class="doc">Legacy string-keyed provider registry with override shadowing.</p>
   
   
 </section>
@@ -2485,7 +2485,7 @@
 <section class="api-item" id="di-Deps">
   <span class="kind kind-struct">struct</span>
   <pre class="sig"><code>pub struct Deps { open : () -&gt; DepsScope }</code></pre>
-  <p class="doc">A container with its dependency value type erased (<code>Container::erase</code> builds one), so a non-generic <code>App</code> can hold one. Resolving through it runs a provider&#x27;s factory and records its teardown exactly as <code>Scope::get</code> does; what it cannot do is hand the value back — which is precisely what a route-level dependency does not need, since <code>dependencies=[...]</code> discards the values it builds and keeps only their effects.</p>
+  <p class="doc">Type-erased dependency container for route-level <code>App::depends</code>.</p>
   
   <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>open</td><td><code>() -&gt; DepsScope</code></td></tr></tbody></table>
 </section>
@@ -2493,7 +2493,7 @@
 <section class="api-item" id="di-DepsScope">
   <span class="kind kind-struct">struct</span>
   <pre class="sig"><code>pub struct DepsScope { resolve : (String) -&gt; Bool close : (Error?) -&gt; Unit }</code></pre>
-  <p class="doc">One request&#x27;s resolution scope over an erased container: resolve a key (<code>false</code> when nothing provides it), then close, handing any failure to the teardowns.</p>
+  
   
   <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>resolve</td><td><code>(String) -&gt; Bool</code></td></tr><tr><td class='pname'>close</td><td><code>(Error?) -&gt; Unit</code></td></tr></tbody></table>
 </section>
@@ -2533,7 +2533,7 @@
 <section class="api-item" id="di-Provider">
   <span class="kind kind-struct">struct</span>
   <pre class="sig"><code>pub(all) struct Provider[V] { factory : (Scope[V]) -&gt; V teardown : (V, Error?) -&gt; Unit }</code></pre>
-  <p class="doc">A provider: a keyed factory that builds a request-scoped dependency value, with an optional teardown run after the handler ( <code>yield</code> dependencies, whose post-<code>yield</code> body is cleanup). The <code>factory</code> runs at most once per request scope; the <code>teardown</code> receives the produced value and the error that ended the request, <code>None</code> when it succeeded — the exception a <code>yield</code> dependency sees when it wraps its <code>yield</code> in a <code>try</code>. The factory is handed the <code>Scope</code> so it can resolve *sub-dependencies* through it — <code>Depends(a)</code> where <code>a</code> itself declares <code>Depends(b)</code>.</p>
+  <p class="doc">A keyed factory producing a request-scoped value with an optional teardown.</p>
   
   <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>factory</td><td><code>(Scope[V]) -&gt; V</code></td></tr><tr><td class='pname'>teardown</td><td><code>(V, Error?) -&gt; Unit</code></td></tr></tbody></table>
 </section>
@@ -2549,7 +2549,7 @@
 <section class="api-item" id="di-Scope">
   <span class="kind kind-struct">struct</span>
   <pre class="sig"><code>pub struct Scope[V] { container : Container[V] cache : Map[String, V] building : Map[String, Bool] teardowns : Array[(Error?) -&gt; Unit] }</code></pre>
-  <p class="doc">A request-scoped resolution scope. Each dependency is built at most once and its value cached for the life of the scope ( per-request dependency cache), and each built value&#x27;s teardown is recorded to run — in reverse registration order (LIFO) — when the scope closes. Open one per request, resolve dependencies through it, then <code>close</code> it (or use <code>Container::run</code>).</p>
+  <p class="doc">Request-scoped cache and LIFO teardown frame backed by <code>TeardownStack</code>.</p>
   
   <table class="params fields"><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td class='pname'>container</td><td><code>Container[V]</code></td></tr><tr><td class='pname'>cache</td><td><code>Map[String, V]</code></td></tr><tr><td class='pname'>building</td><td><code>Map[String, Bool]</code></td></tr><tr><td class='pname'>teardowns</td><td><code>Array[(Error?) -&gt; Unit]</code></td></tr></tbody></table>
 </section>
@@ -2557,7 +2557,7 @@
 <section class="api-item" id="di-Scope">
   <span class="kind kind-using">re-export</span>
   <pre class="sig"><code>pub using @moondi {type Scope as TypedScope}</code></pre>
-  <p class="doc">A request-scoped resolution scope. Each dependency is built at most once and its value cached for the life of the scope ( per-request dependency cache), and each built value&#x27;s teardown is recorded to run — in reverse registration order (LIFO) — when the scope closes. Open one per request, resolve dependencies through it, then <code>close</code> it (or use <code>Container::run</code>).</p>
+  <p class="doc">Request-scoped cache and LIFO teardown frame backed by <code>TeardownStack</code>.</p>
   
   
 </section>
@@ -2935,6 +2935,14 @@
   
 </section>
 
+<section class="api-item" id="laws-http_status_class_bounds">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn http_status_class_bounds(Int32) -&gt; Int32</code></pre>
+  <p class="doc">HTTP status class law: every standard status code in 100..599 maps to a class digit strictly in 1..5.</p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Int32</code></p>
+  
+</section>
+
 <section class="api-item" id="laws-idempotency_payload_mismatch_refused">
   <span class="kind kind-fn">function</span>
   <pre class="sig"><code>pub fn idempotency_payload_mismatch_refused(Int32, Int32) -&gt; Int32</code></pre>
@@ -2967,10 +2975,26 @@
   
 </section>
 
+<section class="api-item" id="laws-retry_delay_clamped">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn retry_delay_clamped(Int32, Int32) -&gt; Int32</code></pre>
+  <p class="doc">Retry-After clamp law: bounding a retry delay into <code>[0, max_wait]</code> always yields a non-negative delay no larger than <code>max_wait</code>.</p>
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Int32</code></p>
+  
+</section>
+
 <section class="api-item" id="laws-route_priority">
   <span class="kind kind-fn">function</span>
   <pre class="sig"><code>pub fn route_priority(Int32, Int32) -&gt; Int32</code></pre>
   
+  <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Int32</code></p>
+  
+</section>
+
+<section class="api-item" id="laws-route_static_dominates_param">
+  <span class="kind kind-fn">function</span>
+  <pre class="sig"><code>pub fn route_static_dominates_param(Int32, Int32) -&gt; Int32</code></pre>
+  <p class="doc">Route specificity law: replacing one parameter segment with a static segment at the same total depth strictly increases <code>route_priority</code> by 101.</p>
   <table class="params"><thead><tr><th>Parameter</th><th>Type</th><th>Default</th></tr></thead><tbody><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr><tr><td class='pname '><span class="muted">type only</span></td><td><code>Int32</code></td><td class=''>required</td></tr></tbody></table><p class="returns">Returns <code>Int32</code></p>
   
 </section>

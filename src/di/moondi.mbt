@@ -1,6 +1,6 @@
 ///|
-/// Re-export typed `@moondi` primitives natively inside `@moonapi/di` alongside
-/// the legacy `Container[V]` / `Provider[V]` / `Scope[V]` API.
+/// Re-export typed `@moondi` primitives as the primary DI kernel of `@moonapi/di`.
+/// The retired legacy string-keyed `Container[V]` shim lives in `compat.mbt`.
 pub using @moondi {
   type Lifetime,
   type Qualifier,
