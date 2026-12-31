@@ -86,18 +86,18 @@ pub let task_model : @moonorm.Model[Task] = @moonorm.Model::new(
     // integer, so what "done" is has to be read out of the value rather than
     // asked of the driver.
     let done = match row.get(2) {
-      @moondb.Int64(n) => n != 0L
-      @moondb.Int(n) => n != 0
-      @moondb.Bool(b) => b
+      @moondb.Value::Int64(n) => n != 0L
+      @moondb.Value::Int(n) => n != 0
+      @moondb.Value::Bool(b) => b
       _ => false
     }
     { id: row.int(0), title: row.text(1), done, }
   },
   task => {
     [
-      ("id", @moondb.Int(task.id)),
-      ("title", @moondb.Text(task.title)),
-      ("done", @moondb.Bool(task.done)),
+      ("id", @moondb.Value::Int(task.id)),
+      ("title", @moondb.Value::Text(task.title)),
+      ("done", @moondb.Value::Bool(task.done)),
     ]
   },
 )

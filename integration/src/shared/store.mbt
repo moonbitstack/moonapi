@@ -19,7 +19,7 @@ pub fn Store::open(path : String) -> Store raise @moondb.DbError {
   let driver = @moonsqlite.SqliteDriver::open(path)
   let existing = driver.query(
     "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?",
-    [@moondb.Text("Task")],
+    [@moondb.Value::Text("Task")],
   )
   if existing.length() == 0 {
     driver.exec_script(create_table_sql())
@@ -38,7 +38,7 @@ pub fn Store::list(self : Store) -> Array[Task] raise @moondb.DbError {
 /// One task by its id, or `None`.
 pub fn Store::get(self : Store, id : Int32) -> Task? raise @moondb.DbError {
   let session = @moonorm.Session::new(self.driver)
-  session.get(task_model, @moondb.Int(id))
+  session.get(task_model, @moondb.Value::Int(id))
 }
 
 ///|
@@ -66,7 +66,7 @@ pub fn Store::add(
 /// Delete the task `id`, `false` when there was nothing to delete.
 pub fn Store::remove(self : Store, id : Int32) -> Bool raise @moondb.DbError {
   let session = @moonorm.Session::new(self.driver)
-  let found = session.get(task_model, @moondb.Int(id))
+  let found = session.get(task_model, @moondb.Value::Int(id))
   match found {
     Some(task) => {
       session.delete_record(task_model, task)
